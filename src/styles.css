@@ -60,6 +60,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,7 +80,8 @@ body {
   line-height: 1.6;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 #root {
@@ -86,6 +89,8 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Textura sutil de grano analógico estilo estudio */
@@ -2062,4 +2067,63 @@ textarea.field-input {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 2px 7px;
+}
+
+
+/* ==========================================================================
+   FIX OVERFLOW HORIZONTAL EN MÓVIL (iOS / Android)
+   ========================================================================== */
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
+}
+
+.tm-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    height: auto;
+    min-height: 64px;
+    padding-block: 10px;
+  }
+
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding-inline: 16px;
+  }
+
+  .brand-mark-main {
+    font-size: 0.98rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.1rem;
+  }
+
+  .roster-showcase-card {
+    min-width: 260px;
+    max-width: 280px;
+  }
 }

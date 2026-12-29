@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 :root {
   --bg-0: #090a0f;
   --bg-1: #10121a;
@@ -53,13 +51,17 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
   background-color: var(--bg-0);
   color: var(--text-1);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 :target {
@@ -70,13 +72,11 @@ a {
   color: inherit;
 }
 
-/* Accesibilidad: foco visible claro en toda la web */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Contenedor minimalista centrado */
 .container-clean {
   width: 100%;
   max-width: 1080px;
@@ -84,7 +84,6 @@ a {
   padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-/* Header compacto (<= 56px, sin barras apiladas) */
 .site-header {
   position: sticky;
   top: 0;
@@ -128,7 +127,6 @@ a {
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* No depender solo del color para página activa (WCAG 1.4.1) */
 .nav-link[aria-current="page"] {
   color: var(--text-1);
   font-weight: 600;
@@ -136,7 +134,6 @@ a {
   border-color: var(--border-strong);
 }
 
-/* Tarjetas minimalistas */
 .surface-card {
   background: var(--bg-1);
   border: 1px solid var(--border);
@@ -149,7 +146,6 @@ a {
   border-radius: var(--radius-md);
 }
 
-/* Botones limpios con área táctil cómoda */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -189,6 +185,7 @@ a {
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
   color: #ddd6fe;
+  font-family: inherit;
   font-size: 0.925rem;
   font-weight: 600;
   text-decoration: none;
@@ -211,6 +208,7 @@ a {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-1);
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
@@ -223,7 +221,6 @@ a {
   border-color: var(--border-strong);
 }
 
-/* Desplegable nativo (<details> / <summary>) para Capa 2 técnica y FAQs */
 details.tech-disclosure {
   border-top: 1px solid var(--border);
   margin-top: 1rem;
@@ -285,7 +282,6 @@ details.tech-disclosure:not([open])::details-content {
   }
 }
 
-/* Formularios accesibles (font-size >= 1rem evita zoom automático en iOS) */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -329,7 +325,6 @@ textarea.field-input {
   resize: vertical;
 }
 
-/* Responsive móvil limpio */
 @media (max-width: 720px) {
   .hide-mobile {
     display: none !important;

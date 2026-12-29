@@ -1,7 +1,5 @@
-'use client'
-
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { AppLink } from '@/router'
 import {
   CHAIN_STEPS,
   CHANNELS,
@@ -71,7 +69,6 @@ export default function CadenaPage() {
 
   return (
     <main className="container-clean" style={{ paddingBlock: '2.5rem' }}>
-      {/* Encabezado minimalista */}
       <header style={{ marginBottom: '2rem' }}>
         <div
           style={{
@@ -112,7 +109,6 @@ export default function CadenaPage() {
             </p>
           </div>
 
-          {/* Progreso guardado localmente sin login */}
           <div
             className="surface-card"
             style={{ padding: '0.85rem 1.1rem', minWidth: '220px' }}
@@ -155,7 +151,6 @@ export default function CadenaPage() {
         </div>
       </header>
 
-      {/* Navegación principal de la herramienta */}
       <div
         className="surface-card"
         style={{
@@ -242,7 +237,6 @@ export default function CadenaPage() {
           </button>
         </div>
 
-        {/* Selector de género */}
         {currentChannel && (
           <div
             style={{
@@ -291,7 +285,6 @@ export default function CadenaPage() {
         )}
       </div>
 
-      {/* ═══════════════ VISTA DE CANAL (CAPA 1 + CAPA 2) ═══════════════ */}
       {currentChannel && (
         <section aria-label={currentChannel.shortTitle}>
           <div
@@ -412,7 +405,6 @@ export default function CadenaPage() {
                     </button>
                   </div>
 
-                  {/* CAPA 1 */}
                   <p
                     style={{
                       margin: '0 0 1.1rem',
@@ -465,7 +457,6 @@ export default function CadenaPage() {
                     </div>
                   </div>
 
-                  {/* CAPA 2 */}
                   <details className="tech-disclosure">
                     <summary>
                       Ver parámetros técnicos y plugins ({currentGenreObj.label})
@@ -554,7 +545,6 @@ export default function CadenaPage() {
         </section>
       )}
 
-      {/* ═══════════════ VISTA DIAGNÓSTICO RÁPIDO ═══════════════ */}
       {activeTab === 'diagnostico' && (
         <section aria-label="Diagnóstico auditivo rápido">
           <p style={{ color: 'var(--text-2)', marginTop: 0, marginBottom: '1.25rem', fontSize: '0.95rem' }}>
@@ -606,7 +596,6 @@ export default function CadenaPage() {
         </section>
       )}
 
-      {/* ═══════════════ VISTA DICCIONARIO SIMPLE ═══════════════ */}
       {activeTab === 'diccionario' && (
         <section aria-label="Palabras básicas explicadas en simple">
           <p style={{ color: 'var(--text-2)', marginTop: 0, marginBottom: '1.25rem', fontSize: '0.95rem' }}>
@@ -636,7 +625,6 @@ export default function CadenaPage() {
         </section>
       )}
 
-      {/* Puente limpio hacia Cápsulas y Estudio de Pato */}
       <aside
         className="surface-card"
         style={{
@@ -659,12 +647,12 @@ export default function CadenaPage() {
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
-          <Link href="/estudio#capsulas" className="btn-ghost">
+          <AppLink href="/estudio#capsulas" className="btn-ghost">
             Ver cápsulas en video
-          </Link>
-          <Link href="/estudio#reservar" className="btn-primary">
+          </AppLink>
+          <AppLink href="/estudio#reservar" className="btn-primary">
             Trabajar con {STUDIO_CONFIG.producerShortName}
-          </Link>
+          </AppLink>
         </div>
       </aside>
     </main>

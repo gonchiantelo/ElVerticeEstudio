@@ -1,8 +1,6 @@
-'use client'
-
 import { useState } from 'react'
-import Link from 'next/link'
-import { STUDIO_CONFIG, type CapsuleConfig } from '@/lib/studioConfig'
+import { AppLink } from '@/router'
+import { STUDIO_CONFIG } from '@/lib/studioConfig'
 
 function toEmbedUrl(rawUrl: string | null): string | null {
   if (!rawUrl) return null
@@ -27,7 +25,8 @@ function toEmbedUrl(rawUrl: string | null): string | null {
   }
 }
 
-export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] }) {
+export default function EstudioPage() {
+  const capsules = STUDIO_CONFIG.capsules
   const [stageFilter, setStageFilter] = useState<string>('Todas')
   const [openVideoId, setOpenVideoId] = useState<string | null>(null)
 
@@ -83,7 +82,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
     setPreparedSummary(summary)
     setCopied(false)
 
-    // Si ya está configurado el número de WhatsApp de Pato, abrimos WhatsApp directamente en pestaña nueva
     if (STUDIO_CONFIG.whatsappNumber) {
       window.open(buildWhatsAppLink(summary), '_blank', 'noopener,noreferrer')
     }
@@ -102,7 +100,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
 
   return (
     <main className="container-clean" style={{ paddingBlock: '2.5rem' }}>
-      {/* Encabezado Estudio + Pato */}
       <header style={{ marginBottom: '2.75rem', maxWidth: '720px' }}>
         <p
           style={{
@@ -132,7 +129,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
         </p>
       </header>
 
-      {/* ═══════════════ 1. CÁPSULAS EN VIDEO ═══════════════ */}
       <section id="capsulas" aria-labelledby="capsulas-heading" style={{ marginBottom: '3.5rem' }}>
         <div
           style={{
@@ -277,9 +273,9 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
                     ▶ Ver cápsula ahora
                   </button>
                 ) : (
-                  <Link href="/cadena" className="btn-ghost" style={{ width: '100%', fontSize: '0.84rem' }}>
+                  <AppLink href="/cadena" className="btn-ghost" style={{ width: '100%', fontSize: '0.84rem' }}>
                     Repasar este tema en la Cadena Interactiva →
-                  </Link>
+                  </AppLink>
                 )}
               </article>
             )
@@ -287,7 +283,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
         </div>
       </section>
 
-      {/* ═══════════════ 2. SERVICIOS DEL ESTUDIO DE PATO ═══════════════ */}
       <section id="servicios" aria-labelledby="servicios-heading" style={{ marginBottom: '2.75rem' }}>
         <div style={{ marginBottom: '1.25rem' }}>
           <h2 id="servicios-heading" style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.25rem' }}>
@@ -370,7 +365,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
           })}
         </div>
 
-        {/* Checklist interactivo para entregar pistas al estudio */}
         <div className="surface-card" style={{ padding: '0.5rem 1.35rem 1.25rem', marginTop: '1.25rem' }}>
           <details className="tech-disclosure" style={{ borderTop: 'none', marginTop: 0 }}>
             <summary>
@@ -418,7 +412,6 @@ export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] 
         </div>
       </section>
 
-      {/* ═══════════════ 3. FORMULARIO DIRECTO DE RESERVA / CONSULTA (100% ESTÁTICO) ═══════════════ */}
       <section id="reservar" aria-labelledby="reservar-heading">
         <div className="surface-card" style={{ padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', maxWidth: '720px' }}>
           <h2 id="reservar-heading" style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.35rem' }}>

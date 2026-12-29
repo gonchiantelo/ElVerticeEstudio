@@ -1,11 +1,8 @@
-'use client'
-
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { AppLink, useAppPath } from '@/router'
 import { STUDIO_CONFIG } from '@/lib/studioConfig'
 
 export default function Navbar() {
-  const pathname = usePathname()
+  const pathname = useAppPath()
 
   const navItems = [
     { href: '/', label: 'Inicio' },
@@ -16,7 +13,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="container-clean site-header-inner">
-        <Link
+        <AppLink
           href="/"
           style={{
             textDecoration: 'none',
@@ -43,33 +40,33 @@ export default function Navbar() {
           >
             con {STUDIO_CONFIG.producerShortName}
           </span>
-        </Link>
+        </AppLink>
 
         <nav aria-label="Principal" className="nav-links">
           {navItems.map((item) => {
             const isActive =
               item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
             return (
-              <Link
+              <AppLink
                 key={item.href}
                 href={item.href}
                 className="nav-link"
                 aria-current={isActive ? 'page' : undefined}
               >
                 {item.label}
-              </Link>
+              </AppLink>
             )
           })}
         </nav>
 
         <div className="hide-mobile" style={{ flexShrink: 0 }}>
-          <Link
+          <AppLink
             href="/estudio#reservar"
             className="btn-accent"
             style={{ minHeight: '36px', padding: '0.35rem 0.85rem', fontSize: '0.82rem' }}
           >
             Reservar sesión
-          </Link>
+          </AppLink>
         </div>
       </div>
     </header>

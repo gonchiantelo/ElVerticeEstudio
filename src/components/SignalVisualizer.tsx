@@ -1,5 +1,3 @@
-'use client'
-
 import type { GenreId, VisualSpec } from '@/lib/audioChainData'
 
 function freqToX(freq: number, width: number) {

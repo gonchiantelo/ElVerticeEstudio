@@ -15,8 +15,8 @@ export const STUDIO_CONFIG = {
   producerBio:
     'Trabajo junto a artistas y proyectos independientes para lograr un sonido claro, moderno y competitivo, tanto produciendo y mezclando desde mi estudio como guiándote paso a paso sobre tus propias canciones.',
   // Completar aquí el número de WhatsApp (ej. '5491122334455' o '59899123456') o URL de Calendly de Pato
-  whatsappNumber: process.env.NEXT_PUBLIC_STUDIO_WHATSAPP || '',
-  calendlyUrl: process.env.NEXT_PUBLIC_STUDIO_CALENDLY_URL || '',
+  whatsappNumber: (import.meta.env.VITE_STUDIO_WHATSAPP as string | undefined) || '',
+  calendlyUrl: (import.meta.env.VITE_STUDIO_CALENDLY_URL as string | undefined) || '',
   capsules: [
     {
       id: 'cap-1',

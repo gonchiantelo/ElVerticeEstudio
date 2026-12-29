@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { AppLink } from '@/router'
 import { STUDIO_CONFIG } from '@/lib/studioConfig'
 
 export default function HomePage() {
@@ -48,12 +48,12 @@ export default function HomePage() {
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <Link href="/cadena" className="btn-primary">
+          <AppLink href="/cadena" className="btn-primary">
             Explorar la Cadena de Audio →
-          </Link>
-          <Link href="/estudio" className="btn-ghost">
-            Ver Estudio & Clases con {STUDIO_CONFIG.producerShortName}
-          </Link>
+          </AppLink>
+          <AppLink href="/estudio" className="btn-ghost">
+            Ver Estudio &amp; Clases con {STUDIO_CONFIG.producerShortName}
+          </AppLink>
         </div>
       </section>
 
@@ -183,21 +183,52 @@ export default function HomePage() {
         </div>
 
         <div style={{ display: 'grid', gap: '0.7rem' }}>
-          <Link href="/estudio#capsulas" className="surface-subtle" style={{ padding: '1rem 1.15rem', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <AppLink
+            href="/estudio#capsulas"
+            className="surface-subtle"
+            style={{
+              padding: '1rem 1.15rem',
+              textDecoration: 'none',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <div>
               <strong style={{ display: 'block', fontSize: '0.95rem' }}>Cápsulas en Video</strong>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>Ejemplos cortos de mezcla y mastering real</span>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>
+                Ejemplos cortos de mezcla y mastering real
+              </span>
             </div>
-            <span aria-hidden="true" style={{ color: 'var(--text-2)' }}>→</span>
-          </Link>
+            <span aria-hidden="true" style={{ color: 'var(--text-2)' }}>
+              →
+            </span>
+          </AppLink>
 
-          <Link href="/estudio#reservar" className="surface-subtle" style={{ padding: '1rem 1.15rem', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderColor: 'var(--accent-border)' }}>
+          <AppLink
+            href="/estudio#reservar"
+            className="surface-subtle"
+            style={{
+              padding: '1rem 1.15rem',
+              textDecoration: 'none',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              borderColor: 'var(--accent-border)',
+            }}
+          >
             <div>
-              <strong style={{ display: 'block', fontSize: '0.95rem' }}>Sesiones 1 a 1 & Servicios de Estudio</strong>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>Mentoría sobre tu tema, mezcla por pistas o máster</span>
+              <strong style={{ display: 'block', fontSize: '0.95rem' }}>
+                Sesiones 1 a 1 &amp; Servicios de Estudio
+              </strong>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>
+                Mentoría sobre tu tema, mezcla por pistas o máster
+              </span>
             </div>
-            <span aria-hidden="true" style={{ color: '#ddd6fe' }}>→</span>
-          </Link>
+            <span aria-hidden="true" style={{ color: '#ddd6fe' }}>
+              →
+            </span>
+          </AppLink>
         </div>
       </section>
     </main>

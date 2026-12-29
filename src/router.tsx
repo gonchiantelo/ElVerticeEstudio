@@ -18,9 +18,11 @@ function normalizePath(rawPath: string): string {
 
 const RouterContext = createContext<{
   pathname: string
+  search: string
   navigate: (href: string) => void
 }>({
   pathname: '/',
+  search: '',
   navigate: () => {},
 })
 
@@ -28,23 +30,34 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   )
+  const [search, setSearch] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.search : ''
+  )
 
   useEffect(() => {
     const onPopState = () => {
       setPathname(normalizePath(window.location.pathname))
+      setSearch(window.location.search)
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
   const navigate = (href: string) => {
-    const [pathPart, hashPart] = href.split('#')
+    const [withoutHash, hashPart] = href.split('#')
+    const [pathPart, queryPart] = withoutHash.split('?')
     const targetPath = normalizePath(pathPart || window.location.pathname)
-    const nextUrl = `${targetPath}${hashPart ? `#${hashPart}` : ''}`
+    const targetSearch = queryPart ? `?${queryPart}` : ''
+    const nextUrl = `${targetPath}${targetSearch}${hashPart ? `#${hashPart}` : ''}`
 
-    if (targetPath !== pathname || window.location.hash !== (hashPart ? `#${hashPart}` : '')) {
+    if (
+      targetPath !== pathname ||
+      targetSearch !== search ||
+      window.location.hash !== (hashPart ? `#${hashPart}` : '')
+    ) {
       window.history.pushState({}, '', nextUrl)
       setPathname(targetPath)
+      setSearch(targetSearch)
     }
 
     if (hashPart) {
@@ -60,12 +73,22 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <RouterContext.Provider value={{ pathname, navigate }}>{children}</RouterContext.Provider>
+    <RouterContext.Provider value={{ pathname, search, navigate }}>
+      {children}
+    </RouterContext.Provider>
   )
 }
 
 export function useAppPath() {
   return useContext(RouterContext).pathname
+}
+
+export function useAppSearch() {
+  return useContext(RouterContext).search
+}
+
+export function useAppNavigate() {
+  return useContext(RouterContext).navigate
 }
 
 export function AppLink({

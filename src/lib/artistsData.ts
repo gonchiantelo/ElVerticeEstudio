@@ -5,6 +5,7 @@ export type MarketStatus = 'En Lanzamiento' | 'Disponible Feats & Shows' | 'Rost
 export type ArtistTrack = {
   id: string
   title: string
+  album: string
   youtubeId: string
   youtubeUrl: string
   cover: string
@@ -28,6 +29,7 @@ export type ArtistProfile = {
   primaryRole: string
   secondaryRoles: string[]
   genres: string[]
+  keywords: string[]
   city: string
   sinceYear: string
   marketStatus: MarketStatus
@@ -44,10 +46,6 @@ export type ArtistProfile = {
     work: string
     year?: string
   }[]
-  attributes: {
-    label: string
-    score: number
-  }[]
 }
 
 export const ARTISTS_ROSTER: ArtistProfile[] = [
@@ -59,6 +57,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'Artista / Vocalista & Compositor',
     secondaryRoles: ['Intérprete en Vivo', 'Letrista', 'Dirección Creativa'],
     genres: ['Canción', 'Rock / Pop', 'Urbano', 'Acústico'],
+    keywords: ['Enérgico', 'Directo', 'Melódico', 'Guitarrero', 'Introspectivo', 'Creativo'],
     city: 'Buenos Aires, AR',
     sinceYear: '2024',
     marketStatus: 'Disponible Feats & Shows',
@@ -83,6 +82,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
       {
         id: 'g5-dime-cuando',
         title: 'Dime Cuando',
+        album: 'Sencillos',
         youtubeId: 'YCmZAX6j2mM',
         youtubeUrl: 'https://www.youtube.com/watch?v=YCmZAX6j2mM',
         cover: '/media/goking5-dime-cuando.jpg',
@@ -91,6 +91,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
       {
         id: 'g5-esperando',
         title: 'Esperando',
+        album: 'Sencillos',
         youtubeId: 'SJzSMv9zsvI',
         youtubeUrl: 'https://www.youtube.com/watch?v=SJzSMv9zsvI',
         cover: '/media/goking5-esperando.jpg',
@@ -99,6 +100,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
       {
         id: 'g5-ya-lo-decidi',
         title: 'Ya lo decidí',
+        album: 'Sencillos',
         youtubeId: 'ukjBwAguPqs',
         youtubeUrl: 'https://www.youtube.com/watch?v=ukjBwAguPqs',
         cover: '/media/goking5-ya-lo-decidi.jpg',
@@ -111,12 +113,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         work: 'Grabación, Producción, Mezcla & Mastering en El Vértice Estudio',
       },
     ],
-    attributes: [
-      { label: 'Presencia Escénica', score: 94 },
-      { label: 'Identidad Vocal', score: 93 },
-      { label: 'Composición / Repertorio', score: 92 },
-      { label: 'Proyección Comercial', score: 93 },
-    ],
   },
   {
     id: 'sorcero',
@@ -126,6 +122,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'MC / Rapper & Beatmaker',
     secondaryRoles: ['Productor', 'Letrista'],
     genres: ['Hip-Hop', 'Boom Bap', 'Rap Underground'],
+    keywords: ['Crudo', 'Lírico', 'Boom Bap', 'Cinematográfico', 'Oscuro'],
     city: 'Buenos Aires, AR',
     sinceYear: '2021',
     marketStatus: 'Disponible Feats & Shows',
@@ -152,12 +149,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         work: 'Grabación, Mix & Master by @elvertice.estudio',
       },
     ],
-    attributes: [
-      { label: 'Lírica & Barras', score: 96 },
-      { label: 'Producción / Beats', score: 90 },
-      { label: 'Estética Boom Bap', score: 95 },
-      { label: 'Solidez en Estudio', score: 92 },
-    ],
   },
   {
     id: 'restos-click',
@@ -167,6 +158,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'Colectivo / Crew de Hip-Hop',
     secondaryRoles: ['Producción Colectiva', 'Shows Grupales'],
     genres: ['Hip-Hop', 'Rap', 'Underground'],
+    keywords: ['Oscuro', 'Atmosférico', 'Grupal', 'Contundente', 'Underground'],
     city: 'Buenos Aires, AR',
     sinceYear: '2022',
     marketStatus: 'Roster Activo',
@@ -189,12 +181,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         work: 'Mix & Master by @elvertice.estudio',
       },
     ],
-    attributes: [
-      { label: 'Química Grupal', score: 94 },
-      { label: 'Atmósfera Sonora', score: 91 },
-      { label: 'Impacto en Vivo', score: 90 },
-      { label: 'Identidad Visual', score: 93 },
-    ],
   },
   {
     id: 'price',
@@ -204,6 +190,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'Productor / MC',
     secondaryRoles: ['Beatmaker', 'Arreglador'],
     genres: ['Hip-Hop', 'Boom Bap', 'Rap'],
+    keywords: ['Rítmico', 'Preciso', 'Beatmaker', 'Clásico', 'Colaborativo'],
     city: 'Buenos Aires, AR',
     sinceYear: '2021',
     marketStatus: 'Disponible Feats & Shows',
@@ -230,12 +217,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         work: 'Producción · Mix & Master en El Vértice',
       },
     ],
-    attributes: [
-      { label: 'Beatmaking', score: 93 },
-      { label: 'Criterio de Arreglo', score: 91 },
-      { label: 'Flow / Entrega', score: 89 },
-      { label: 'Trabajo en Equipo', score: 95 },
-    ],
   },
   {
     id: 'los-amantes-records',
@@ -245,6 +226,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'Sello / Colectivo Musical',
     secondaryRoles: ['Curaduría', 'Lanzamientos'],
     genres: ['Hip-Hop', 'Rap Argentino', 'Street'],
+    keywords: ['Callejero', 'Independiente', 'Colectivo', 'Curado', 'Auténtico'],
     city: 'Necochea / Buenos Aires, AR',
     sinceYear: '2022',
     marketStatus: 'Roster Activo',
@@ -267,12 +249,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         work: 'Master by @elvertice.estudio',
       },
     ],
-    attributes: [
-      { label: 'Curaduría de Sello', score: 92 },
-      { label: 'Identidad Regional', score: 95 },
-      { label: 'Estética Gráfica', score: 93 },
-      { label: 'Alcance de Escena', score: 88 },
-    ],
   },
   {
     id: 'pielago',
@@ -282,6 +258,7 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     primaryRole: 'Proyecto Musical / Banda',
     secondaryRoles: ['Instrumentación Real', 'Composición'],
     genres: ['Alternativo', 'Indie', 'Canción'],
+    keywords: ['Orgánico', 'Profundo', 'Instrumental', 'Dinámico', 'Sensible'],
     city: 'Buenos Aires, AR',
     sinceYear: '2022',
     marketStatus: 'Roster Activo',
@@ -303,12 +280,6 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
         title: 'PIÉLAGO',
         work: 'Grabación, Producción & Mezcla en El Vértice Estudio',
       },
-    ],
-    attributes: [
-      { label: 'Instrumentación Real', score: 94 },
-      { label: 'Dinámica & Clima', score: 93 },
-      { label: 'Identidad Artística', score: 92 },
-      { label: 'Sonido en Vivo', score: 91 },
     ],
   },
 ]

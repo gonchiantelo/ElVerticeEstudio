@@ -22,13 +22,23 @@ export const STUDIO_CONFIG = {
   brandName: 'El Vértice Estudio',
   studioSubLabel: 'BUENOS AIRES · DESDE 2018',
   logoImage: '/media/vertice-logo.jpg',
-  producerName: 'Patricio "Pato"',
+  producerName: 'Patricio Nahuel Alanis',
   producerShortName: 'Pato',
+  producerTitle: 'Productor Principal & Fundador',
+  producersTeam: [
+    {
+      name: 'Patricio Nahuel Alanis',
+      alias: 'Pato',
+      role: 'Productor Principal & Fundador',
+      bio: 'Fundador de El Vértice Estudio (2018). Dirección musical, grabación de instrumentos reales, producción de beats, mezcla y mastering.',
+    },
+  ],
   studioTitle: 'Estudio de Grabación, Producción, Mezcla & Mastering',
-  producerRole: 'Productor Musical · Ingeniero de Grabación, Mezcla y Mastering',
+  producerRole: 'Productor Principal & Fundador · Ingeniero de Grabación, Mezcla y Mastering',
   producerBio:
-    'Estudio de grabación y producción musical en Buenos Aires desde 2018. Más de 10 álbumes editados combinando instrumentos reales, beats, mezcla y mastering con estándar internacional.',
-  whatsappNumber: (import.meta.env.VITE_STUDIO_WHATSAPP as string | undefined) || '',
+    'Estudio de grabación y producción musical en Buenos Aires desde 2018, fundado por Patricio Nahuel Alanis (Pato). Más de 10 álbumes editados combinando instrumentos reales, beats, mezcla y mastering con estándar internacional.',
+  whatsappNumber: (import.meta.env.VITE_STUDIO_WHATSAPP as string | undefined) || '5491134891446',
+  whatsappDisplay: '+54 9 11 3489-1446',
   calendlyUrl: (import.meta.env.VITE_STUDIO_CALENDLY_URL as string | undefined) || '',
   instagramUrl:
     (import.meta.env.VITE_STUDIO_INSTAGRAM_URL as string | undefined) ||

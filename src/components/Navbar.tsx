@@ -7,8 +7,8 @@ export default function Navbar() {
   const navItems = [
     { href: '/', label: 'Estudio' },
     { href: '/artistas', label: 'Artistas' },
-    { href: '/cadena', label: 'Cadena de Audio' },
-    { href: '/estudio', label: 'Sesiones & Clases' },
+    { href: '/cadena', label: 'Guía Gratis' },
+    { href: '/estudio', label: 'Sesiones & Servicios' },
   ]
 
   return (
@@ -44,16 +44,18 @@ export default function Navbar() {
         </nav>
 
         <div className="hide-mobile" style={{ flexShrink: 0 }}>
-          <AppLink
-            href="/estudio#reservar"
-            className="btn-ghost"
+          <a
+            href={`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hola El Vértice Estudio! Quiero consultar por grabación, mezcla o producción.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-accent"
             style={{ minHeight: '38px', padding: '9px 16px', fontSize: '11px' }}
           >
-            <span>Pedir presupuesto</span>
+            <span>Consultar por WhatsApp</span>
             <span className="btn-arrow" aria-hidden="true">
               →
             </span>
-          </AppLink>
+          </a>
         </div>
       </div>
     </header>

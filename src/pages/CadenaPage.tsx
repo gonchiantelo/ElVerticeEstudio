@@ -74,12 +74,12 @@ export default function CadenaPage() {
         <div className="wrap">
           <div className="sec-head" style={{ marginBottom: 0 }}>
             <div style={{ maxWidth: '680px' }}>
-              <p className="kicker">HERRAMIENTA ABIERTA · APRENDIZAJE DESDE CERO</p>
+              <p className="kicker">RECURSO GRATUITO · PARA ARTISTAS QUE GRABAN EN CASA</p>
               <h1 className="head-lg" style={{ marginBottom: '16px' }}>
-                La cadena de audio, <em className="ttl-em">en simple.</em>
+                Guía gratis: mezclá tu voz con un <em className="ttl-em">beat de YouTube.</em>
               </h1>
               <p className="lead" style={{ fontSize: '1rem' }}>
-                Entendé qué función cumple cada etapa en el máster, la voz y el beat antes de perderte en perillas. Si ya producís en un DAW, desplegá los parámetros técnicos debajo de cada tarjeta.
+                Una herramienta gratuita creada en El Vértice Estudio para que cualquier artista pueda entender cómo editar su voz según su género, qué hacerle a un beat descargado en MP3 (en Ableton, FL Studio o el programa que uses) y lograr que todo suene junto y prolijo para sacar tu tema o presentar una maqueta profesional.
               </p>
             </div>
 

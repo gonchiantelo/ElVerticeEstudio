@@ -1,49 +1,130 @@
 import { signup } from '../auth/actions'
 import Link from 'next/link'
 
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const resolvedParams = await searchParams;
-  const error = resolvedParams?.error;
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; next?: string }>
+}) {
+  const params = await searchParams
+  const error = params?.error
+  const nextPath = params?.next || '/cadena'
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg0)', padding: '20px' }}>
-      <div style={{ width: '100%', maxWidth: '400px', backgroundColor: 'var(--bg1)', padding: '40px', borderRadius: 'var(--r3)', border: '1px solid var(--border)', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
-        <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--t1)', marginBottom: '10px', textAlign: 'center' }}>
-          🚀 Crea tu cuenta
+    <main
+      className="container-clean"
+      style={{
+        flex: 1,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingBlock: '3.5rem',
+      }}
+    >
+      <div className="surface-card" style={{ width: '100%', maxWidth: '420px', padding: '2.25rem' }}>
+        <h1 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.4rem' }}>
+          Crear cuenta gratuita
         </h1>
-        <p style={{ color: 'var(--t2)', fontSize: '0.85rem', textAlign: 'center', marginBottom: '30px' }}>
-          Regístrate ahora y obtén 7 días de prueba gratis.
+        <p style={{ color: 'var(--text-2)', fontSize: '0.9rem', margin: '0 0 1.75rem' }}>
+          Sin tarjeta ni datos pesados. Guardá tu avance y coordiná sesiones o feedback con Pato.
         </p>
 
         {error && (
-          <div className="alert aer" style={{ marginBottom: '20px' }}>
-            <span className="ai">❌</span>
-            <p>{error}</p>
+          <div
+            role="alert"
+            style={{
+              padding: '0.75rem 1rem',
+              marginBottom: '1.25rem',
+              borderRadius: 'var(--radius-md)',
+              background: 'rgba(248, 113, 113, 0.1)',
+              border: '1px solid rgba(248, 113, 113, 0.3)',
+              color: '#fca5a5',
+              fontSize: '0.86rem',
+            }}
+          >
+            {error}
           </div>
         )}
 
-        <form action={signup} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--t3)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Nombre completo</label>
-            <input name="name" type="text" required placeholder="Gonzalo Antelo" style={{ width: '100%', padding: '12px 14px', backgroundColor: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--r)', color: 'var(--t1)', outline: 'none' }} />
+        <form action={signup} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+          <input type="hidden" name="next" value={nextPath} />
+
+          <div className="field-group">
+            <label htmlFor="reg-name" className="field-label">
+              Nombre o nombre artístico
+            </label>
+            <input
+              id="reg-name"
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              placeholder="Ej: Gonza"
+              className="field-input"
+            />
           </div>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--t3)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email</label>
-            <input name="email" type="email" required placeholder="tu@email.com" style={{ width: '100%', padding: '12px 14px', backgroundColor: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--r)', color: 'var(--t1)', outline: 'none' }} />
+
+          <div className="field-group">
+            <label htmlFor="reg-email" className="field-label">
+              Email
+            </label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              placeholder="tu@email.com"
+              className="field-input"
+            />
           </div>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--t3)', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Contraseña</label>
-            <input name="password" type="password" required placeholder="••••••••" style={{ width: '100%', padding: '12px 14px', backgroundColor: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--r)', color: 'var(--t1)', outline: 'none' }} />
+
+          <div className="field-group">
+            <label htmlFor="reg-password" className="field-label">
+              Contraseña
+            </label>
+            <input
+              id="reg-password"
+              name="password"
+              type="password"
+              required
+              minLength={6}
+              autoComplete="new-password"
+              aria-describedby="reg-pass-hint"
+              placeholder="Mínimo 6 caracteres"
+              className="field-input"
+            />
+            <span id="reg-pass-hint" className="field-hint">
+              Al menos 6 caracteres.
+            </span>
           </div>
-          <button type="submit" style={{ marginTop: '10px', width: '100%', padding: '14px', backgroundColor: 'var(--vocal)', color: '#fff', border: 'none', borderRadius: 'var(--r)', fontWeight: 700, cursor: 'pointer', transition: 'opacity 0.2s' }}>
-            Comenzar prueba gratis
+
+          <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '0.4rem' }}>
+            Crear cuenta
           </button>
         </form>
 
-        <p style={{ marginTop: '20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--t2)' }}>
-          ¿Ya tienes cuenta? <Link href="/login" style={{ color: 'var(--vocal)', textDecoration: 'none', fontWeight: 600 }}>Inicia sesión</Link>
+        <p
+          style={{
+            marginTop: '1.5rem',
+            marginBottom: 0,
+            textAlign: 'center',
+            fontSize: '0.86rem',
+            color: 'var(--text-2)',
+          }}
+        >
+          ¿Ya tenés cuenta?{' '}
+          <Link
+            href={`/login?next=${encodeURIComponent(nextPath)}`}
+            style={{ color: '#ddd6fe', fontWeight: 600 }}
+          >
+            Iniciá sesión
+          </Link>
         </p>
       </div>
-    </div>
+    </main>
   )
 }

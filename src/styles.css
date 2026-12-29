@@ -1927,3 +1927,139 @@ textarea.field-input {
 .lead-skip-link:hover {
   color: var(--white);
 }
+
+
+/* ==========================================================================
+   VIDRIERA / CARRUSEL CONTINUO DE ARTISTAS EN HOME
+   ========================================================================== */
+
+.roster-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--black-2);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.roster-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding-inline: 16px;
+  animation: roster-scroll 34s linear infinite;
+}
+
+.roster-marquee:hover .roster-marquee-track,
+.roster-marquee:focus-within .roster-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes roster-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-marquee-track {
+    animation: none;
+    overflow-x: auto;
+    width: auto;
+  }
+}
+
+.roster-showcase-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 295px;
+  max-width: 320px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.roster-showcase-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+  box-shadow: 0 8px 20px rgba(20, 20, 22, 0.08);
+}
+
+.roster-showcase-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--line-2);
+  flex-shrink: 0;
+}
+
+.roster-showcase-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.roster-showcase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roster-showcase-top strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roster-showcase-cat {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--acc-strong);
+  white-space: nowrap;
+}
+
+.roster-showcase-role {
+  font-size: 0.78rem;
+  color: var(--gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roster-showcase-kws {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.roster-showcase-kws span {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--lead);
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 7px;
+}

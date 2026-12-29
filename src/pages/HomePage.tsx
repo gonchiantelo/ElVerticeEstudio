@@ -1,5 +1,6 @@
 import { AppLink } from '@/router'
 import { STUDIO_CONFIG } from '@/lib/studioConfig'
+import { ARTISTS_ROSTER } from '@/lib/artistsData'
 
 export default function HomePage() {
   return (
@@ -138,12 +139,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. BANDA DE ARTISTAS Y MÚSICOS DE SESIÓN (Hairline Grid estilo .brands) */}
+      {/* 4. VIDRIERA / CARRUSEL CONTINUO DE ARTISTAS DE EL VÉRTICE ESTUDIO */}
       <section className="roster-band" aria-labelledby="roster-heading">
         <div
           className="wrap"
           style={{
-            paddingBlock: '36px 20px',
+            paddingBlock: '40px 22px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
@@ -151,34 +152,55 @@ export default function HomePage() {
             gap: '14px',
           }}
         >
-          <p id="roster-heading" className="kicker" style={{ marginBottom: 0 }}>
-            ROSTER &amp; ARTISTAS DE EL VÉRTICE ESTUDIO
-          </p>
-          <AppLink href="/artistas" className="nav-link" style={{ color: 'var(--white)', padding: 0 }}>
-            Explorar fichas y perfiles completos →
+          <div>
+            <p id="roster-heading" className="kicker" style={{ marginBottom: '6px' }}>
+              VIDRIERA DE ARTISTAS · EL VÉRTICE ESTUDIO
+            </p>
+            <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--gray)' }}>
+              Conocé, escuchá y contactá a los artistas que graban y producen en el estudio.
+            </p>
+          </div>
+          <AppLink href="/artistas" className="btn-ghost" style={{ minHeight: '38px', padding: '8px 16px', fontSize: '11px' }}>
+            <span>Ver todos los perfiles</span>
+            <span className="btn-arrow" aria-hidden="true">→</span>
           </AppLink>
         </div>
-        <div className="wrap" style={{ paddingInline: 0 }}>
-          <div className="roster-grid">
-            {STUDIO_CONFIG.rosterCredits.map((rc) => (
-              <div key={rc.name} className="roster-cell">
-                <strong
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1rem',
-                    fontWeight: 600,
-                    color: 'var(--white)',
-                  }}
-                >
-                  {rc.name}
-                </strong>
-                <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{rc.role}</span>
-              </div>
+
+        <div className="roster-marquee" aria-label="Carrusel de artistas del estudio">
+          <div className="roster-marquee-track">
+            {[...ARTISTS_ROSTER, ...ARTISTS_ROSTER].map((artist, idx) => (
+              <AppLink
+                key={`${artist.id}-${idx}`}
+                href={`/artistas?artista=${artist.id}`}
+                className="roster-showcase-card"
+              >
+                <img
+                  src={artist.image}
+                  alt={artist.stageName}
+                  className="roster-showcase-avatar"
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                />
+                <div className="roster-showcase-info">
+                  <div className="roster-showcase-top">
+                    <strong>{artist.stageName}</strong>
+                    <span className="roster-showcase-cat">{artist.category}</span>
+                  </div>
+                  <span className="roster-showcase-role">{artist.primaryRole}</span>
+                  <div className="roster-showcase-kws">
+                    {artist.keywords.slice(0, 2).map((kw) => (
+                      <span key={kw}>#{kw}</span>
+                    ))}
+                  </div>
+                </div>
+              </AppLink>
             ))}
           </div>
         </div>
-        <div className="wrap" style={{ paddingBlock: '18px 28px' }}>
-          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--gray-2)' }}>
+
+        <div className="wrap" style={{ paddingBlock: '18px 32px' }}>
+          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--gray)' }}>
             {STUDIO_CONFIG.alsoPassedByNote}
           </p>
         </div>

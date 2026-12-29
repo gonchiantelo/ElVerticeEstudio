@@ -2,17 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { STUDIO_CONFIG } from '@/lib/studioConfig'
-import { submitStudioBooking, type BookingActionResult } from './actions'
-
-export type CapsuleItem = {
-  id: string
-  title: string
-  description: string | null
-  video_url: string | null
-  roadmap_stage: string | null
-  isSample?: boolean
-}
+import { STUDIO_CONFIG, type CapsuleConfig } from '@/lib/studioConfig'
 
 function toEmbedUrl(rawUrl: string | null): string | null {
   if (!rawUrl) return null
@@ -37,28 +27,20 @@ function toEmbedUrl(rawUrl: string | null): string | null {
   }
 }
 
-export default function EstudioClient({
-  capsules,
-  initialUser,
-}: {
-  capsules: CapsuleItem[]
-  initialUser: { isLogged: boolean; name: string; email: string; phone: string }
-}) {
+export default function EstudioClient({ capsules }: { capsules: CapsuleConfig[] }) {
   const [stageFilter, setStageFilter] = useState<string>('Todas')
   const [openVideoId, setOpenVideoId] = useState<string | null>(null)
 
   const [selectedService, setSelectedService] = useState<string>(STUDIO_CONFIG.services[0].title)
   const [checkedStems, setCheckedStems] = useState<string[]>([])
-  const [submitting, setSubmitting] = useState(false)
-  const [result, setResult] = useState<BookingActionResult | null>(null)
+  const [preparedSummary, setPreparedSummary] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
 
   const stages = ['Todas', 'Fundamentos', 'Mezcla', 'Mastering']
   const visibleCapsules =
     stageFilter === 'Todas'
       ? capsules
-      : capsules.filter(
-          (c) => (c.roadmap_stage || '').toLowerCase() === stageFilter.toLowerCase()
-        )
+      : capsules.filter((c) => c.roadmap_stage.toLowerCase() === stageFilter.toLowerCase())
 
   const handleChooseService = (title: string) => {
     setSelectedService(title)
@@ -69,25 +51,53 @@ export default function EstudioClient({
     setCheckedStems((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
   }
 
-  const handleBookingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const buildWhatsAppLink = (text: string) => {
+    const cleanPhone = STUDIO_CONFIG.whatsappNumber.replace(/[^\d]/g, '')
+    const encoded = encodeURIComponent(
+      `Hola ${STUDIO_CONFIG.producerShortName}, te escribo desde la web:\n\n${text}`
+    )
+    return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`
+  }
+
+  const handleBookingSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitting(true)
-    setResult(null)
-
     const formData = new FormData(e.currentTarget)
-    const res = await submitStudioBooking(formData)
-    setResult(res)
-    setSubmitting(false)
+    const service = ((formData.get('service') as string) || selectedService).trim()
+    const name = ((formData.get('name') as string) || '').trim()
+    const contact = ((formData.get('contact') as string) || '').trim()
+    const preferredTime = ((formData.get('preferred_time') as string) || '').trim()
+    const demoUrl = ((formData.get('demo_url') as string) || '').trim()
+    const message = ((formData.get('message') as string) || '').trim()
 
-    if (res.ok && res.savedInDb) {
-      e.currentTarget.reset()
+    const summary = [
+      `[${service}]`,
+      `Nombre: ${name}`,
+      `Contacto: ${contact}`,
+      preferredTime ? `Disponibilidad: ${preferredTime}` : null,
+      demoUrl ? `Maqueta / Link: ${demoUrl}` : null,
+      `Proyecto: ${message}`,
+    ]
+      .filter(Boolean)
+      .join('\n')
+
+    setPreparedSummary(summary)
+    setCopied(false)
+
+    // Si ya está configurado el número de WhatsApp de Pato, abrimos WhatsApp directamente en pestaña nueva
+    if (STUDIO_CONFIG.whatsappNumber) {
+      window.open(buildWhatsAppLink(summary), '_blank', 'noopener,noreferrer')
     }
   }
 
-  const buildWhatsAppLink = (text: string) => {
-    const cleanPhone = STUDIO_CONFIG.whatsappNumber.replace(/[^\d]/g, '')
-    const encoded = encodeURIComponent(`Hola ${STUDIO_CONFIG.producerShortName}, te escribo desde la web:\n\n${text}`)
-    return cleanPhone ? `https://wa.me/${cleanPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`
+  const handleCopySummary = async () => {
+    if (!preparedSummary) return
+    try {
+      await navigator.clipboard.writeText(preparedSummary)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      // Fallback silencioso
+    }
   }
 
   return (
@@ -213,9 +223,9 @@ export default function EstudioClient({
                         color: 'var(--accent)',
                       }}
                     >
-                      {cap.roadmap_stage || 'Fundamentos'}
+                      {cap.roadmap_stage}
                     </span>
-                    {cap.isSample && (
+                    {!embedUrl && (
                       <span
                         style={{
                           fontSize: '0.7rem',
@@ -234,7 +244,7 @@ export default function EstudioClient({
                     {cap.title}
                   </h3>
                   <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-2)' }}>
-                    {cap.description || 'Clase práctica paso a paso.'}
+                    {cap.description}
                   </p>
                 </div>
 
@@ -360,7 +370,7 @@ export default function EstudioClient({
           })}
         </div>
 
-        {/* Herramienta útil de estudio sin ruido visual: Checklist para entregar pistas a Pato */}
+        {/* Checklist interactivo para entregar pistas al estudio */}
         <div className="surface-card" style={{ padding: '0.5rem 1.35rem 1.25rem', marginTop: '1.25rem' }}>
           <details className="tech-disclosure" style={{ borderTop: 'none', marginTop: 0 }}>
             <summary>
@@ -408,14 +418,14 @@ export default function EstudioClient({
         </div>
       </section>
 
-      {/* ═══════════════ 3. FORMULARIO LIMPIO DE RESERVA / CONSULTA ═══════════════ */}
+      {/* ═══════════════ 3. FORMULARIO DIRECTO DE RESERVA / CONSULTA (100% ESTÁTICO) ═══════════════ */}
       <section id="reservar" aria-labelledby="reservar-heading">
         <div className="surface-card" style={{ padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', maxWidth: '720px' }}>
           <h2 id="reservar-heading" style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0 0 0.35rem' }}>
-            Reservar sesión o enviar consulta al estudio
+            Coordinar sesión o consulta con {STUDIO_CONFIG.producerShortName}
           </h2>
           <p style={{ margin: '0 0 1.5rem', fontSize: '0.9rem', color: 'var(--text-2)' }}>
-            Contale a {STUDIO_CONFIG.producerShortName} en qué estás trabajando. Si tenés una maqueta o idea grabada, podés pegar el link para que la escuche antes.
+            Armá en segundos la ficha de tu proyecto para enviársela directo por WhatsApp (o agendar en su calendario) sin registrarte.
           </p>
 
           {STUDIO_CONFIG.calendlyUrl && (
@@ -446,69 +456,56 @@ export default function EstudioClient({
             </div>
           )}
 
-          {result && (
+          {preparedSummary && (
             <div
               role="status"
               style={{
                 padding: '1rem 1.15rem',
                 marginBottom: '1.35rem',
                 borderRadius: 'var(--radius-md)',
-                background: result.ok ? 'var(--ok-soft)' : 'rgba(248, 113, 113, 0.1)',
-                border: `1px solid ${
-                  result.ok ? 'rgba(52, 211, 153, 0.35)' : 'rgba(248, 113, 113, 0.3)'
-                }`,
+                background: 'var(--ok-soft)',
+                border: '1px solid rgba(52, 211, 153, 0.35)',
                 fontSize: '0.88rem',
+                display: 'grid',
+                gap: '0.75rem',
               }}
             >
-              {!result.ok ? (
-                <p style={{ margin: 0, color: '#fca5a5' }}>{result.error}</p>
-              ) : result.savedInDb ? (
-                <div style={{ display: 'grid', gap: '0.65rem' }}>
-                  <p style={{ margin: 0, color: '#a7f3d0', fontWeight: 600 }}>
-                    ¡Solicitud registrada en el panel de {STUDIO_CONFIG.producerShortName}! Podés seguir su estado desde{' '}
-                    <Link href="/perfil" style={{ textDecoration: 'underline' }}>
-                      Mi cuenta
-                    </Link>
-                    .
-                  </p>
-                  {STUDIO_CONFIG.whatsappNumber && result.summaryText && (
-                    <div>
-                      <a
-                        href={buildWhatsAppLink(result.summaryText)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-ghost"
-                        style={{ minHeight: '38px', fontSize: '0.82rem' }}
-                      >
-                        Enviar copia inmediata por WhatsApp ↗
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gap: '0.7rem' }}>
-                  <p style={{ margin: 0, color: '#f3f5fb' }}>
-                    Tu resumen está listo. Envialo en un clic por WhatsApp al estudio o{' '}
-                    <Link href="/login?next=/estudio%23reservar" style={{ color: '#ddd6fe', fontWeight: 600 }}>
-                      iniciá sesión gratis
-                    </Link>{' '}
-                    para guardarlo también en el panel web de {STUDIO_CONFIG.producerShortName}:
-                  </p>
-                  {result.summaryText && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-                      <a
-                        href={buildWhatsAppLink(result.summaryText)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary"
-                        style={{ fontSize: '0.85rem' }}
-                      >
-                        Enviar directo por WhatsApp a {STUDIO_CONFIG.producerShortName} ↗
-                      </a>
-                    </div>
-                  )}
-                </div>
-              )}
+              <p style={{ margin: 0, color: '#a7f3d0', fontWeight: 600 }}>
+                ¡Resumen de tu consulta listo! Envialo por WhatsApp o copialo en un clic:
+              </p>
+              <pre
+                style={{
+                  margin: 0,
+                  padding: '0.75rem',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'rgba(9, 10, 15, 0.65)',
+                  color: 'var(--text-1)',
+                  fontFamily: 'inherit',
+                  fontSize: '0.84rem',
+                  whiteSpace: 'pre-wrap',
+                }}
+              >
+                {preparedSummary}
+              </pre>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                <a
+                  href={buildWhatsAppLink(preparedSummary)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                  style={{ fontSize: '0.85rem' }}
+                >
+                  Abrir en WhatsApp ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="btn-ghost"
+                  style={{ fontSize: '0.84rem' }}
+                >
+                  {copied ? '✓ Resumen copiado' : 'Copiar texto'}
+                </button>
+              </div>
             </div>
           )}
 
@@ -558,7 +555,6 @@ export default function EstudioClient({
                   type="text"
                   required
                   autoComplete="name"
-                  defaultValue={initialUser.name}
                   placeholder="Ej: Gonza"
                   className="field-input"
                 />
@@ -566,7 +562,7 @@ export default function EstudioClient({
 
               <div className="field-group">
                 <label htmlFor="bk-contact" className="field-label">
-                  WhatsApp o Email de contacto *
+                  Tu WhatsApp o Instagram *
                 </label>
                 <input
                   id="bk-contact"
@@ -574,8 +570,7 @@ export default function EstudioClient({
                   type="text"
                   required
                   autoComplete="tel"
-                  defaultValue={initialUser.phone || initialUser.email}
-                  placeholder="Ej: +54 9 11 ... o tu@email.com"
+                  placeholder="Ej: +54 9 11 ... o @usuario"
                   className="field-input"
                 />
               </div>
@@ -584,7 +579,7 @@ export default function EstudioClient({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
               <div className="field-group">
                 <label htmlFor="bk-time" className="field-label">
-                  Días u horarios que te quedan cómodos (opcional)
+                  Días u horarios cómodos (opcional)
                 </label>
                 <input
                   id="bk-time"
@@ -626,18 +621,10 @@ export default function EstudioClient({
               />
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
-              <button type="submit" disabled={submitting} className="btn-primary">
-                {submitting ? 'Enviando...' : `Enviar solicitud a ${STUDIO_CONFIG.producerShortName}`}
+            <div>
+              <button type="submit" className="btn-primary">
+                Preparar y enviar a {STUDIO_CONFIG.producerShortName} →
               </button>
-              {!initialUser.isLogged && (
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-3)' }}>
-                  ¿Querés guardar el seguimiento en la web?{' '}
-                  <Link href="/login?next=/estudio%23reservar" style={{ color: '#ddd6fe' }}>
-                    Iniciá sesión antes
-                  </Link>
-                </span>
-              )}
             </div>
           </form>
         </div>

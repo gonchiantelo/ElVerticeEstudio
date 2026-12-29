@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { createBrowserClient } from '@supabase/ssr'
 import {
   CHAIN_STEPS,
   CHANNELS,
@@ -21,7 +20,6 @@ export default function CadenaPage() {
   const [activeTab, setActiveTab] = useState<ChannelId | 'diagnostico' | 'diccionario'>('master')
   const [genre, setGenre] = useState<GenreId>('general')
   const [learnedIds, setLearnedIds] = useState<string[]>([])
-  const [isLogged, setIsLogged] = useState(false)
   const [highlightedStepId, setHighlightedStepId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -33,15 +31,6 @@ export default function CadenaPage() {
       }
     } catch {
       // Ignorar errores de almacenamiento local
-    }
-
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    if (url && key) {
-      const supabase = createBrowserClient(url, key)
-      supabase.auth.getUser().then(({ data }) => {
-        setIsLogged(Boolean(data.user))
-      })
     }
   }, [])
 
@@ -123,7 +112,7 @@ export default function CadenaPage() {
             </p>
           </div>
 
-          {/* Progreso sutil */}
+          {/* Progreso guardado localmente sin login */}
           <div
             className="surface-card"
             style={{ padding: '0.85rem 1.1rem', minWidth: '220px' }}
@@ -159,14 +148,9 @@ export default function CadenaPage() {
                 }}
               />
             </div>
-            {!isLogged && learnedIds.length > 0 && (
-              <p style={{ margin: '0.45rem 0 0', fontSize: '0.74rem', color: 'var(--text-3)' }}>
-                Guardado en este navegador ·{' '}
-                <Link href="/register?next=/cadena" style={{ color: '#ddd6fe' }}>
-                  Crear cuenta gratis
-                </Link>
-              </p>
-            )}
+            <p style={{ margin: '0.4rem 0 0', fontSize: '0.73rem', color: 'var(--text-3)' }}>
+              Guardado automático en tu navegador
+            </p>
           </div>
         </div>
       </header>
@@ -258,7 +242,7 @@ export default function CadenaPage() {
           </button>
         </div>
 
-        {/* Selector de género (solo visible cuando estamos viendo un canal de la cadena) */}
+        {/* Selector de género */}
         {currentChannel && (
           <div
             style={{
@@ -310,7 +294,6 @@ export default function CadenaPage() {
       {/* ═══════════════ VISTA DE CANAL (CAPA 1 + CAPA 2) ═══════════════ */}
       {currentChannel && (
         <section aria-label={currentChannel.shortTitle}>
-          {/* Resumen visual de la ruta */}
           <div
             className="surface-subtle"
             style={{
@@ -349,7 +332,6 @@ export default function CadenaPage() {
             </div>
           </div>
 
-          {/* Tarjetas paso a paso */}
           <div style={{ display: 'grid', gap: '1.25rem' }}>
             {channelSteps.map((step) => {
               const isLearned = learnedIds.includes(step.id)
@@ -367,7 +349,6 @@ export default function CadenaPage() {
                     transition: 'border-color 0.25s ease',
                   }}
                 >
-                  {/* Cabecera del paso */}
                   <div
                     style={{
                       display: 'flex',
@@ -379,7 +360,15 @@ export default function CadenaPage() {
                     }}
                   >
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '0.3rem' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.55rem',
+                          flexWrap: 'wrap',
+                          marginBottom: '0.3rem',
+                        }}
+                      >
                         <span
                           style={{
                             fontSize: '0.72rem',
@@ -423,7 +412,7 @@ export default function CadenaPage() {
                     </button>
                   </div>
 
-                  {/* CAPA 1: Explicación humana + Visualizador + Cómo escuchar */}
+                  {/* CAPA 1 */}
                   <p
                     style={{
                       margin: '0 0 1.1rem',
@@ -476,7 +465,7 @@ export default function CadenaPage() {
                     </div>
                   </div>
 
-                  {/* CAPA 2: Desplegable opcional con parámetros técnicos por género y plugins */}
+                  {/* CAPA 2 */}
                   <details className="tech-disclosure">
                     <summary>
                       Ver parámetros técnicos y plugins ({currentGenreObj.label})
@@ -666,7 +655,7 @@ export default function CadenaPage() {
             ¿Querés escucharlo aplicado a una canción real o trabajar tu tema con {STUDIO_CONFIG.producerShortName}?
           </h2>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-2)' }}>
-            Mirá las cápsulas en video del estudio o agendá una sesión 1 a 1 para revisar tu mezcla o encargar el mastering final.
+            Mirá las cápsulas en video del estudio o coordiná directo una sesión 1 a 1, mezcla o mastering final.
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>

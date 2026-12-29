@@ -1,3 +1,11 @@
+export type CapsuleConfig = {
+  id: string
+  title: string
+  description: string
+  video_url: string | null
+  roadmap_stage: 'Fundamentos' | 'Mezcla' | 'Mastering'
+}
+
 export const STUDIO_CONFIG = {
   brandName: 'ProductionsDuks',
   producerName: 'Patricio "Pato"',
@@ -6,9 +14,35 @@ export const STUDIO_CONFIG = {
   producerRole: 'Productor Musical · Ingeniero de Mezcla y Mastering',
   producerBio:
     'Trabajo junto a artistas y proyectos independientes para lograr un sonido claro, moderno y competitivo, tanto produciendo y mezclando desde mi estudio como guiándote paso a paso sobre tus propias canciones.',
-  // Configurable via .env.local o directamente aquí cuando tengan el número definitivo / link de agenda de Pato
+  // Completar aquí el número de WhatsApp (ej. '5491122334455' o '59899123456') o URL de Calendly de Pato
   whatsappNumber: process.env.NEXT_PUBLIC_STUDIO_WHATSAPP || '',
   calendlyUrl: process.env.NEXT_PUBLIC_STUDIO_CALENDLY_URL || '',
+  capsules: [
+    {
+      id: 'cap-1',
+      title: 'Cómo preparar tu sesión antes de poner el primer plugin (Gain Staging)',
+      description:
+        'Por qué tus canciones saturan al exportar y cómo dejar el beat y la voz con el margen exacto de volumen.',
+      video_url: null,
+      roadmap_stage: 'Fundamentos',
+    },
+    {
+      id: 'cap-2',
+      title: 'Voz al frente sin pelear con el Beat: Compresión y EQ complementario',
+      description:
+        'El paso a paso para limpiar la opacidad de un cuarto casero y lograr que la letra se entienda de principio a fin.',
+      video_url: null,
+      roadmap_stage: 'Mezcla',
+    },
+    {
+      id: 'cap-3',
+      title: 'Qué pasa realmente en el Canal Máster: Glue, Graves en Mono y Limitador',
+      description:
+        'Cómo unir la voz con la pista instrumental y llegar a un volumen competitivo en Spotify y YouTube sin romper el sonido.',
+      video_url: null,
+      roadmap_stage: 'Mastering',
+    },
+  ] as CapsuleConfig[],
   services: [
     {
       id: 'sesion-1a1',
@@ -54,29 +88,32 @@ export const STUDIO_CONFIG = {
     {
       id: 'wav',
       title: 'Archivos en WAV (24-bit, 44.1 o 48 kHz)',
-      detail: 'Evitá mandar las voces en MP3 para no perder calidad ni agudos antes de empezar a mezclar.',
+      detail:
+        'Evitá mandar las voces en MP3 para no perder calidad ni agudos antes de empezar a mezclar.',
     },
     {
       id: 'dry',
       title: 'Voces limpias (sin Reverb ni Delay impresos)',
-      detail: 'Si te gusta cómo te quedó un Autotune o efecto creativo, mandá dos pistas: una limpia (Dry) y otra con tu efecto de referencia.',
+      detail:
+        'Si te gusta cómo te quedó un Autotune o efecto creativo, mandá dos pistas: una limpia (Dry) y otra con tu efecto de referencia.',
     },
     {
       id: 'headroom',
       title: 'Sin saturar (nada en rojo al exportar)',
-      detail: 'Asegurate de que ninguna pista golpee los 0 dB. Dejar el volumen alrededor de -6 dB le da aire al estudio para trabajar.',
+      detail:
+        'Asegurate de que ninguna pista golpee los 0 dB. Dejar el volumen alrededor de -6 dB le da aire al estudio para trabajar.',
     },
     {
       id: 'sync',
       title: 'Todas las pistas exportadas desde el compás 1 (0:00)',
-      detail: 'Así al arrastrarlas en el DAW del estudio quedan todas perfectamente sincronizadas con el beat.',
+      detail:
+        'Así al arrastrarlas en el DAW del estudio quedan todas perfectamente sincronizadas con el beat.',
     },
     {
       id: 'info',
       title: 'Anotar BPM, Tonalidad (Key) y 1 canción de referencia',
-      detail: 'Sumar un tema de Spotify/YouTube que te guste cómo suena ayuda a Pato a entender el norte estético al instante.',
+      detail:
+        'Sumar un tema de Spotify/YouTube que te guste cómo suena ayuda a Pato a entender el norte estético al instante.',
     },
   ],
-} as const;
-
-export type StudioServiceId = (typeof STUDIO_CONFIG.services)[number]['id'];
+} as const

@@ -1,8 +1,10 @@
 import { AppLink, useAppPath } from '@/router'
 import { STUDIO_CONFIG } from '@/lib/studioConfig'
+import { useLeadModal } from '@/components/LeadCaptureModals'
 
 export default function Navbar() {
   const pathname = useAppPath()
+  const { openWhatsappModal } = useLeadModal()
 
   const navItems = [
     { href: '/', label: 'Estudio' },
@@ -46,10 +48,9 @@ export default function Navbar() {
         </nav>
 
         <div className="hide-mobile" style={{ flexShrink: 0 }}>
-          <a
-            href={`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hola El Vértice Estudio! Quiero consultar por grabación, mezcla o producción.')}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsappModal('Botón Navbar')}
             className="btn-accent"
             style={{ minHeight: '38px', padding: '9px 18px', fontSize: '11px', whiteSpace: 'nowrap' }}
           >
@@ -57,7 +58,7 @@ export default function Navbar() {
             <span className="btn-arrow" aria-hidden="true">
               →
             </span>
-          </a>
+          </button>
         </div>
       </div>
     </header>

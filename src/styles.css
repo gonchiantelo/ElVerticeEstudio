@@ -1817,3 +1817,113 @@ textarea.field-input {
   object-position: center 20%;
   display: block;
 }
+
+
+/* ==========================================================================
+   MODALES DE PRE-CALIFICACIÓN WHATSAPP & CAPTACIÓN DE NOVEDADES
+   ========================================================================== */
+
+.lead-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(16, 16, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.lead-modal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--black);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 32px);
+  box-shadow: 0 24px 64px rgba(16, 16, 20, 0.28);
+}
+
+.lead-modal-compact {
+  max-width: 460px;
+}
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lead-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.lead-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lead-chip {
+  appearance: none;
+  background: var(--panel);
+  color: var(--lead);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease);
+}
+
+.lead-chip:hover {
+  border-color: var(--line-2);
+  color: var(--white);
+}
+
+.lead-chip.is-selected {
+  background: #141416;
+  border-color: #141416;
+  color: #f7f5f0;
+}
+
+.lead-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 540px) {
+  .lead-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lead-skip-link {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gray);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lead-skip-link:hover {
+  color: var(--white);
+}

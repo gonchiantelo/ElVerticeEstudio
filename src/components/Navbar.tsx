@@ -8,7 +8,7 @@ export default function Navbar() {
     { href: '/', label: 'Estudio' },
     { href: '/artistas', label: 'Artistas' },
     { href: '/cadena', label: 'Guía Gratis' },
-    { href: '/estudio', label: 'Sesiones & Servicios' },
+    { href: '/estudio', label: 'Servicios' },
   ]
 
   return (
@@ -19,11 +19,13 @@ export default function Navbar() {
             src={STUDIO_CONFIG.logoImage}
             alt="Logo El Vértice Estudio"
             className="brand-logo-img"
-            width={34}
-            height={34}
+            width={38}
+            height={38}
           />
-          <span className="brand-mark-main">{STUDIO_CONFIG.brandName}</span>
-          <span className="brand-mark-sub hide-mobile">{STUDIO_CONFIG.studioSubLabel}</span>
+          <span className="brand-mark-stack">
+            <span className="brand-mark-main">{STUDIO_CONFIG.brandName}</span>
+            <span className="brand-mark-sub hide-mobile">{STUDIO_CONFIG.studioSubLabel}</span>
+          </span>
         </AppLink>
 
         <nav aria-label="Principal" className="nav-links">
@@ -49,9 +51,9 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn-accent"
-            style={{ minHeight: '38px', padding: '9px 16px', fontSize: '11px' }}
+            style={{ minHeight: '38px', padding: '9px 18px', fontSize: '11px', whiteSpace: 'nowrap' }}
           >
-            <span>Consultar por WhatsApp</span>
+            <span>WhatsApp</span>
             <span className="btn-arrow" aria-hidden="true">
               →
             </span>

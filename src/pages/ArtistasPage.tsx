@@ -71,37 +71,65 @@ function ArtistDetailView({ artist }: { artist: ArtistProfile }) {
       )}`
     : null
 
+  const artistAccent = artist.accentColor || 'var(--acc)'
+
   return (
-    <main>
-      <section className="pad-sm" style={{ borderBottom: '1px solid var(--line)' }}>
-        <div className="wrap">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '12px',
-              marginBottom: '28px',
-            }}
-          >
+    <main style={{ ['--artist-acc' as string]: artistAccent }}>
+      {/* Banner visual con la vibra propia de cada artista */}
+      <section className="artist-vibe-hero">
+        <div
+          className="artist-vibe-bg"
+          style={{ backgroundImage: `url(${artist.bannerImage || artist.image})` }}
+          aria-hidden="true"
+        />
+        <div className="wrap artist-vibe-inner">
+          <div className="artist-vibe-topbar">
             <button
               type="button"
               className="btn-ghost"
               onClick={() => navigate('/artistas')}
-              style={{ minHeight: '38px', padding: '8px 14px', fontSize: '11.5px' }}
+              style={{
+                minHeight: '36px',
+                padding: '7px 14px',
+                fontSize: '11.5px',
+                color: '#f7f5f0',
+                borderColor: 'rgba(255,255,255,0.35)',
+                background: 'rgba(20,20,22,0.4)',
+              }}
             >
-              ← Volver al roster de artistas
+              ← Volver al roster
             </button>
 
             <button
               type="button"
               className="tm-social-btn"
               onClick={handleCopyProfileLink}
+              style={{
+                color: '#f7f5f0',
+                borderColor: 'rgba(255,255,255,0.3)',
+                background: 'rgba(20,20,22,0.5)',
+              }}
             >
               {copiedLink ? '✓ Link copiado para Instagram / Bio' : '🔗 Copiar link de este perfil'}
             </button>
           </div>
+
+          <div className="artist-vibe-title-block">
+            <p className="kicker" style={{ color: '#e5c185', marginBottom: '8px' }}>
+              PERFIL OFICIAL · {artist.category.toUpperCase()}
+            </p>
+            <h1 className="display-xl" style={{ color: '#ffffff', fontSize: 'clamp(34px, 5.5vw, 68px)', marginBottom: '8px' }}>
+              {artist.stageName}
+            </h1>
+            <p style={{ margin: 0, color: 'rgba(247,245,240,0.9)', fontSize: '1rem', maxWidth: '58ch' }}>
+              {artist.tagline}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pad-sm" style={{ borderBottom: '1px solid var(--line)' }}>
+        <div className="wrap">
 
           <div className="tm-modal-grid">
             {/* Columna izquierda: Foto + Ficha técnica + Redes + Datos del Estudio */}
@@ -383,6 +411,24 @@ function ArtistDetailView({ artist }: { artist: ArtistProfile }) {
                   ))}
                 </ul>
               </div>
+
+              {/* Galería visual del artista */}
+              {artist.gallery && artist.gallery.length > 0 && (
+                <div className="tm-section-block">
+                  <h2 className="tm-block-title">Galería Visual</h2>
+                  <div className="artist-gallery-grid">
+                    {artist.gallery.map((imgUrl, idx) => (
+                      <div key={imgUrl} className="artist-gallery-item">
+                        <img
+                          src={imgUrl}
+                          alt={`${artist.stageName} foto ${idx + 1}`}
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Disponible para */}
               <div className="tm-section-block">

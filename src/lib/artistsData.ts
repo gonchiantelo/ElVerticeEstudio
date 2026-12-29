@@ -35,6 +35,9 @@ export type ArtistProfile = {
   marketStatus: MarketStatus
   featured?: boolean
   image: string
+  bannerImage?: string
+  accentColor?: string
+  gallery?: string[]
   bio: string
   singlesCount: string
   repertoireFormat: string
@@ -62,7 +65,15 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
     sinceYear: '2024',
     marketStatus: 'Disponible Feats & Shows',
     featured: true,
-    image: '/media/artist-goking5.jpg',
+    image: '/media/goking5-bosque-guitarra.jpg',
+    bannerImage: '/media/goking5-bosque-mic.jpg',
+    accentColor: '#2d5a3c',
+    gallery: [
+      '/media/goking5-bosque-guitarra.jpg',
+      '/media/goking5-bosque-mic.jpg',
+      '/media/goking5-retrato.jpg',
+      '/media/artist-goking5.jpg',
+    ],
     singlesCount: '3 Sencillos',
     repertoireFormat: 'Show Solista / Banda',
     bio: 'Goking 5 es artista del roster de El Vértice Estudio. Con una propuesta honesta que cruza canción, guitarras y producción moderna de estudio, presenta un repertorio propio con identidad visual cuidada y proyección para escenarios, eventos y colaboraciones.',
@@ -73,10 +84,11 @@ export const ARTISTS_ROSTER: ArtistProfile[] = [
       'Sesiones de Composición',
     ],
     socials: {
-      youtube: 'https://www.youtube.com/watch?v=YCmZAX6j2mM',
-      instagram: 'https://www.instagram.com/elvertice.estudio/',
-      spotify: 'https://open.spotify.com/',
-      businessEmail: 'contacto@elverticeestudio.com',
+      youtube: 'https://www.youtube.com/channel/UC-tNKHrubQ_PvVIOikeTpPg',
+      spotify: 'https://open.spotify.com/artist/6QpBSauQMrYDmWR8GbSxmk',
+      instagram: 'https://www.instagram.com/goking05_/',
+      tiktok: 'https://www.tiktok.com/@goking055',
+      businessEmail: 'gokingfive@gmail.com',
     },
     tracks: [
       {

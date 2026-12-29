@@ -5,7 +5,8 @@ export default function Navbar() {
   const pathname = useAppPath()
 
   const navItems = [
-    { href: '/', label: 'Estudio & Proyectos' },
+    { href: '/', label: 'Estudio' },
+    { href: '/artistas', label: 'Artistas' },
     { href: '/cadena', label: 'Cadena de Audio' },
     { href: '/estudio', label: 'Sesiones & Clases' },
   ]
@@ -14,6 +15,13 @@ export default function Navbar() {
     <header className="site-header">
       <div className="wrap site-header-inner">
         <AppLink href="/" className="brand-mark">
+          <img
+            src={STUDIO_CONFIG.logoImage}
+            alt="Logo El Vértice Estudio"
+            className="brand-logo-img"
+            width={34}
+            height={34}
+          />
           <span className="brand-mark-main">{STUDIO_CONFIG.brandName}</span>
           <span className="brand-mark-sub hide-mobile">{STUDIO_CONFIG.studioSubLabel}</span>
         </AppLink>

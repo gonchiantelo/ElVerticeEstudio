@@ -14,6 +14,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        artistas: resolve(__dirname, 'artistas/index.html'),
         cadena: resolve(__dirname, 'cadena/index.html'),
         estudio: resolve(__dirname, 'estudio/index.html'),
       },

@@ -19,68 +19,86 @@ export type ProjectShowcaseItem = {
 }
 
 export const STUDIO_CONFIG = {
-  brandName: 'ProductionsDuks',
-  studioSubLabel: 'ESTUDIO PATO',
+  brandName: 'El Vértice Estudio',
+  studioSubLabel: 'BUENOS AIRES · DESDE 2018',
+  logoImage: '/media/vertice-logo.jpg',
   producerName: 'Patricio "Pato"',
   producerShortName: 'Pato',
-  studioTitle: 'Estudio de Grabación, Mezcla & Mastering',
+  studioTitle: 'Estudio de Grabación, Producción, Mezcla & Mastering',
   producerRole: 'Productor Musical · Ingeniero de Grabación, Mezcla y Mastering',
   producerBio:
-    'Un estudio formal pensado para grabar músicos en vivo, desarrollar artistas y cerrar mezclas y masterings con estándar internacional, acompañado de herramientas abiertas para que entiendas cada decisión detrás de tu sonido.',
+    'Estudio de grabación y producción musical en Buenos Aires desde 2018. Más de 10 álbumes editados combinando instrumentos reales, beats, mezcla y mastering con estándar internacional.',
   whatsappNumber: (import.meta.env.VITE_STUDIO_WHATSAPP as string | undefined) || '',
   calendlyUrl: (import.meta.env.VITE_STUDIO_CALENDLY_URL as string | undefined) || '',
-  instagramUrl: (import.meta.env.VITE_STUDIO_INSTAGRAM_URL as string | undefined) || '',
+  instagramUrl:
+    (import.meta.env.VITE_STUDIO_INSTAGRAM_URL as string | undefined) ||
+    'https://www.instagram.com/elvertice.estudio/',
+  instagramHandle: '@elvertice.estudio',
   heroImage: '/media/hero-studio.jpg',
 
-  // Banda de números estilo Wannaclap (editable con las cifras reales del estudio de Pato)
+  // Cifras reales de El Vértice Estudio (Instagram oficial)
   stats: [
-    { num: '+120', label: 'Proyectos & Lanzamientos' },
-    { num: '+45', label: 'Músicos & Sesionistas' },
-    { num: 'Sala + Control', label: 'Grabación, Mezcla & Máster' },
-    { num: '1 a 1', label: 'Dirección directa con Pato' },
+    { num: 'Desde 2018', label: 'Buenos Aires, Argentina' },
+    { num: '+10 Álbumes', label: 'Discos, EPs & Singles editados' },
+    { num: 'Reales + Beats', label: 'Instrumentos en sala & producción urbana' },
+    { num: '1 a 1', label: 'Dirección directa en estudio' },
   ],
 
-  // Proyectos que pasaron por el estudio (reemplazar imágenes en public/media/ y textos aquí)
+  // Trabajos reales de @elvertice.estudio
   featuredProjects: [
     {
-      id: 'proj-1',
-      artist: 'Proyecto Muestra · Banda en Vivo',
-      title: 'Sesión de Estudio (Full Band)',
-      role: 'Grabación Multicanal · Mezcla · Mastering',
-      genreYear: 'Live Session · Muestra editable',
-      image: '/media/hero-studio.jpg',
+      id: 'proj-sorcero-word',
+      artist: 'Sorcero Rap',
+      title: 'W.O.R.D. (EP / Álbum · 6 Tracks)',
+      role: 'Grabación · Mezcla · Mastering',
+      genreYear: 'Hip-Hop / Rap · @elvertice.estudio',
+      image: '/media/proj-sorcero-word.jpg',
       spanClass: 'span-7',
-      isSample: true,
     },
     {
-      id: 'proj-2',
-      artist: 'Artista Invitada · Muestra',
-      title: 'Captura Vocal & Producción Acústica',
-      role: 'Dirección Vocal · Cadena Analógica · Mezcla',
-      genreYear: 'Pop / Canción · Muestra editable',
-      image: '/media/session-vocal.jpg',
+      id: 'proj-restos-ciego',
+      artist: 'Restos Click',
+      title: 'CIEGO',
+      role: 'Mezcla & Mastering',
+      genreYear: 'Hip-Hop / Underground · Prod. Price & Restos Click',
+      image: '/media/proj-restos-ciego.jpg',
       spanClass: 'span-5',
-      isSample: true,
     },
     {
-      id: 'proj-3',
-      artist: 'Ciclo de Sesiones · Muestra',
-      title: 'Live Session Sala Principal',
-      role: 'Grabación en Sala · Video & Audio Mix',
-      genreYear: 'Indie / Rock · Muestra editable',
-      image: '/media/poster-live-session.svg',
+      id: 'proj-sorcero-price-ftrs',
+      artist: 'Sorcero x Price',
+      title: 'F.T.R.S.',
+      role: 'Grabación · Mezcla · Mastering',
+      genreYear: 'Rap / Boom Bap · @elvertice.estudio',
+      image: '/media/proj-sorcero-price-ftrs.jpg',
       spanClass: 'span-6',
-      isSample: true,
     },
     {
-      id: 'proj-4',
-      artist: 'Lanzamiento Urbano · Muestra',
-      title: 'EP Mezcla Vocal & Mastering Streaming',
-      role: 'Producción · Mezcla por Stems · Máster -10 LUFS',
-      genreYear: 'Urbano / Trap · Muestra editable',
-      image: '/media/poster-mastering-ep.svg',
+      id: 'proj-amantes-tearz',
+      artist: 'Los Amantes Records',
+      title: 'Necochea Finest — Tearz',
+      role: 'Mastering',
+      genreYear: 'Hip-Hop / Colectivo · @elvertice.estudio',
+      image: '/media/proj-amantes-tearz.jpg',
       spanClass: 'span-6',
-      isSample: true,
+    },
+    {
+      id: 'proj-pielago',
+      artist: 'Piélago',
+      title: 'PIÉLAGO',
+      role: 'Grabación · Producción · Mezcla',
+      genreYear: 'Álbum / Canción · @elvertice.estudio',
+      image: '/media/proj-pielago.png',
+      spanClass: 'span-6',
+    },
+    {
+      id: 'proj-goking5',
+      artist: 'Goking 5',
+      title: 'Próximo Lanzamiento',
+      role: 'Artista del Estudio · Producción & Voces',
+      genreYear: 'Próximamente · El Vértice Estudio',
+      image: '/media/artist-goking5.jpg',
+      spanClass: 'span-6',
     },
   ] as ProjectShowcaseItem[],
 
@@ -96,8 +114,8 @@ export const STUDIO_CONFIG = {
     {
       id: 'strip-2',
       kicker: '02 · LIVE ROOM',
-      title: 'Músicos de Sesión',
-      subtitle: 'Conexión visual directa entre sala viva y control room',
+      title: 'Instrumentos Reales',
+      subtitle: 'Baterías, guitarras, bajos y teclados grabados en sala viva',
       image: '/media/studio-live-window.jpg',
     },
     {
@@ -116,16 +134,16 @@ export const STUDIO_CONFIG = {
     },
   ],
 
-  // Roster / créditos de proyectos y músicos que pasaron por el estudio (muestra editable)
+  // Roster / créditos reales de artistas y proyectos del estudio
   rosterCredits: [
-    { name: 'Artista / Banda 01', role: 'Álbum Completo · Grabación & Mezcla' },
-    { name: 'Proyecto Urbano 02', role: 'Single · Producción Vocal & Máster' },
-    { name: 'Ensamble En Vivo 03', role: 'Live Session · Audio Multicanal' },
-    { name: 'Cantautor 04', role: 'EP Acústico · Producción Integral' },
-    { name: 'Sesionistas del Estudio', role: 'Guitarras, Bajo, Batería & Teclados' },
+    { name: 'Goking 5', role: 'Artista · Próximo Lanzamiento' },
+    { name: 'Sorcero', role: 'W.O.R.D. & F.T.R.S. · Grabación, Mix & Máster' },
+    { name: 'Restos Click', role: 'CIEGO · Mix & Máster' },
+    { name: 'Los Amantes Records', role: 'Necochea Finest (Tearz) · Máster' },
+    { name: 'Piélago', role: 'PIÉLAGO · Producción & Estudio' },
   ],
   alsoPassedByNote:
-    'Espacio reservado para listar más artistas, bandas, productores y músicos sesionistas que grabaron o masterizaron en el estudio de Pato.',
+    'También pasaron por El Vértice Estudio: Price, Siva ("Silbando Bajito"), EFK Elefunkys, Juani Asick ("Otro Plan"), C Art Media x AllSantoz, Giglio y más músicos de la escena.',
 
   capsules: [
     {
@@ -160,10 +178,10 @@ export const STUDIO_CONFIG = {
       badge: '01 · EN EL ESTUDIO',
       title: 'Grabación & Producción Musical',
       summary:
-        'Sesiones presenciales en un estudio formal equipado para grabar voces, instrumentos reales y bandas o convocar músicos sesionistas bajo la dirección de Pato.',
+        'Sesiones presenciales en El Vértice Estudio (Buenos Aires) equipadas para grabar voces, instrumentos reales y bandas o producir beats a medida.',
       deliverables: [
         'Sala acústica tratada, monitoreo profesional y línea de micrófonos de estudio',
-        'Dirección artística, arreglos y convocatoria de músicos de sesión',
+        'Dirección artística, arreglos, instrumentos reales y beats',
         'Edición fina y entrega lista para mezcla',
       ],
       ctaLabel: 'Consultar fechas de estudio',
@@ -178,7 +196,7 @@ export const STUDIO_CONFIG = {
       deliverables: [
         'Afinación quirúrgica, balance tonal, espacialidad y carácter analógico/digital',
         'Mastering final optimizado en LUFS y True Peak (-1.0 dBTP)',
-        'Instancias de revisión incluidas junto a Pato',
+        'Instancias de revisión incluidas junto al estudio',
       ],
       ctaLabel: 'Pedir presupuesto',
       featured: true,
@@ -188,7 +206,7 @@ export const STUDIO_CONFIG = {
       badge: '03 · MENTORÍA APLICADA',
       title: 'Sesiones 1 a 1 sobre tu Proyecto',
       summary:
-        'Abrimos tu sesión juntos (online o en el control room del estudio). Aprendés qué necesita tu cadena vocal y tu máster trabajando directo sobre tu propia canción.',
+        'Abrimos tu sesión juntos (online o en el control room de El Vértice). Aprendés qué necesita tu cadena vocal y tu máster trabajando directo sobre tu propia canción.',
       deliverables: [
         'Diagnóstico en vivo de tu mezcla, plugins y ganancia',
         'Explicación clara sin tecnicismos innecesarios',
@@ -228,7 +246,7 @@ export const STUDIO_CONFIG = {
       id: 'info',
       title: 'Anotar BPM, Tonalidad (Key) y 1 canción de referencia',
       detail:
-        'Sumar un tema de Spotify/YouTube que te guste cómo suena ayuda a Pato a entender el norte estético al instante.',
+        'Sumar un tema de Spotify/YouTube que te guste cómo suena ayuda al estudio a entender el norte estético al instante.',
     },
   ],
 } as const

@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar'
 import { AppLink, RouterProvider, useAppPath } from '@/router'
 import HomePage from '@/pages/HomePage'
+import ArtistasPage from '@/pages/ArtistasPage'
 import CadenaPage from '@/pages/CadenaPage'
 import EstudioPage from '@/pages/EstudioPage'
 import { STUDIO_CONFIG } from '@/lib/studioConfig'
@@ -8,6 +9,9 @@ import { STUDIO_CONFIG } from '@/lib/studioConfig'
 function PageOutlet() {
   const pathname = useAppPath()
 
+  if (pathname.startsWith('/artistas')) {
+    return <ArtistasPage />
+  }
   if (pathname.startsWith('/cadena') || pathname.startsWith('/app/manual')) {
     return <CadenaPage />
   }
@@ -30,11 +34,20 @@ export default function App() {
           <div className="footer-grid">
             <div>
               <div className="brand-mark" style={{ marginBottom: '12px' }}>
-                <span className="brand-mark-main">{STUDIO_CONFIG.brandName}</span>
-                <span className="brand-mark-sub">{STUDIO_CONFIG.studioSubLabel}</span>
+                <img
+                  src={STUDIO_CONFIG.logoImage}
+                  alt="Logo El Vértice Estudio"
+                  className="brand-logo-img"
+                  width={36}
+                  height={36}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                  <span className="brand-mark-main">{STUDIO_CONFIG.brandName}</span>
+                  <span className="brand-mark-sub">{STUDIO_CONFIG.studioSubLabel}</span>
+                </div>
               </div>
               <p style={{ margin: 0, color: 'var(--gray)', fontSize: '0.88rem', maxWidth: '34ch', lineHeight: 1.6 }}>
-                Estudio formal de grabación, producción, mezcla y mastering dirigido por {STUDIO_CONFIG.producerName}, junto a nuestra guía interactiva abierta de audio.
+                Estudio de grabación, producción, mezcla y mastering en Buenos Aires desde 2018. +10 álbumes editados con instrumentos reales y beats.
               </p>
             </div>
 
@@ -43,6 +56,9 @@ export default function App() {
               <ul className="footer-links">
                 <li>
                   <AppLink href="/">Estudio &amp; Proyectos</AppLink>
+                </li>
+                <li>
+                  <AppLink href="/artistas">Roster &amp; Perfiles de Artistas</AppLink>
                 </li>
                 <li>
                   <AppLink href="/cadena">Cadena de Audio Interactiva</AppLink>
@@ -57,7 +73,7 @@ export default function App() {
               <p className="footer-col-title">Servicios de Estudio</p>
               <ul className="footer-links">
                 <li>
-                  <AppLink href="/estudio#servicios">Grabación &amp; Músicos en Sala</AppLink>
+                  <AppLink href="/estudio#servicios">Grabación &amp; Instrumentos Reales</AppLink>
                 </li>
                 <li>
                   <AppLink href="/estudio#servicios">Mezcla &amp; Mastering Streaming</AppLink>
@@ -75,6 +91,11 @@ export default function App() {
                   <AppLink href="/estudio#reservar">Pedir presupuesto / Agendar →</AppLink>
                 </li>
                 <li>
+                  <a href={STUDIO_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer">
+                    Instagram {STUDIO_CONFIG.instagramHandle}
+                  </a>
+                </li>
+                <li>
                   <AppLink href="/cadena">Diagnóstico rápido de mezcla</AppLink>
                 </li>
               </ul>
@@ -82,7 +103,7 @@ export default function App() {
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} {STUDIO_CONFIG.brandName} · Estudio de {STUDIO_CONFIG.producerName}</span>
+            <span>© {new Date().getFullYear()} {STUDIO_CONFIG.brandName} · Buenos Aires, Argentina</span>
             <span>Grabación · Producción · Mezcla · Mastering</span>
           </div>
         </div>

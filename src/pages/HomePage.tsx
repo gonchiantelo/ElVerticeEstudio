@@ -140,10 +140,23 @@ export default function HomePage() {
 
       {/* 4. BANDA DE ARTISTAS Y MÚSICOS DE SESIÓN (Hairline Grid estilo .brands) */}
       <section className="roster-band" aria-labelledby="roster-heading">
-        <div className="wrap" style={{ paddingBlock: '36px 0' }}>
-          <p id="roster-heading" className="kicker" style={{ marginBottom: '20px' }}>
-            ARTISTAS, BANDAS &amp; MÚSICOS DE SESIÓN (ESPACIO DE CRÉDITOS)
+        <div
+          className="wrap"
+          style={{
+            paddingBlock: '36px 20px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '14px',
+          }}
+        >
+          <p id="roster-heading" className="kicker" style={{ marginBottom: 0 }}>
+            ROSTER &amp; ARTISTAS DE EL VÉRTICE ESTUDIO
           </p>
+          <AppLink href="/artistas" className="nav-link" style={{ color: 'var(--white)', padding: 0 }}>
+            Explorar fichas y perfiles completos →
+          </AppLink>
         </div>
         <div className="wrap" style={{ paddingInline: 0 }}>
           <div className="roster-grid">

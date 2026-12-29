@@ -3,232 +3,314 @@ import { STUDIO_CONFIG } from '@/lib/studioConfig'
 
 export default function HomePage() {
   return (
-    <main className="container-clean" style={{ paddingBlock: 'clamp(2.75rem, 7vw, 5rem)' }}>
-      {/* Hero minimalista */}
-      <section style={{ maxWidth: '760px', marginBottom: '3.75rem' }}>
-        <p
-          style={{
-            margin: '0 0 0.65rem',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'var(--accent)',
-          }}
-        >
-          Producción musical explicada en simple · Estudio de {STUDIO_CONFIG.producerShortName}
-        </p>
+    <main>
+      {/* 1. PILLAR HERO CINEMATOGRÁFICO (Inspirado en wannaclap.com/sessions.html) */}
+      <section className="phero" aria-labelledby="hero-heading">
+        <div className="phero-media" aria-hidden="true">
+          <img
+            src={STUDIO_CONFIG.heroImage}
+            alt=""
+            width={1344}
+            height={756}
+            fetchPriority="high"
+          />
+        </div>
 
-        <h1
-          style={{
-            fontSize: 'clamp(2.1rem, 5vw, 3.35rem)',
-            fontWeight: 850,
-            letterSpacing: '-0.03em',
-            lineHeight: 1.1,
-            margin: '0 0 1.15rem',
-          }}
-        >
-          Entendé qué hace cada pieza en tu canción y llevala a sonido de estudio.
-        </h1>
+        <div className="wrap phero-content">
+          <p className="kicker">
+            01 · ESTUDIO DE GRABACIÓN, MEZCLA &amp; MASTERING · {STUDIO_CONFIG.producerName}
+          </p>
 
-        <p
-          style={{
-            fontSize: 'clamp(1rem, 2vw, 1.15rem)',
-            color: 'var(--text-2)',
-            lineHeight: 1.65,
-            margin: '0 0 2rem',
-            maxWidth: '640px',
-          }}
-        >
-          Una guía visual y minimalista pensada para quien empieza de cero: descubrí para qué sirve cada herramienta en la voz, el beat y el máster, sin perderte en tecnicismos, y conectá directo con{' '}
-          <strong style={{ color: 'var(--text-1)', fontWeight: 600 }}>
-            {STUDIO_CONFIG.producerName}
-          </strong>{' '}
-          para sesiones 1 a 1, mezcla o mastering.
-        </p>
+          <h1 id="hero-heading" className="display-xl" style={{ maxWidth: '14ch', marginBottom: '22px' }}>
+            Donde las canciones toman <em className="ttl-em">forma real.</em>
+          </h1>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <AppLink href="/cadena" className="btn-primary">
-            Explorar la Cadena de Audio →
-          </AppLink>
-          <AppLink href="/estudio" className="btn-ghost">
-            Ver Estudio &amp; Clases con {STUDIO_CONFIG.producerShortName}
-          </AppLink>
+          <p className="lead" style={{ marginBottom: '34px' }}>
+            {STUDIO_CONFIG.producerBio}
+          </p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+            <AppLink href="/estudio#reservar" className="btn-accent">
+              <span>Pedir presupuesto / Reservar</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
+            </AppLink>
+            <AppLink href="/cadena" className="btn-ghost">
+              <span>Explorar Cadena de Audio</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
+            </AppLink>
+          </div>
         </div>
       </section>
 
-      {/* Mapa mental visual en 3 bloques (Cero jerga) */}
-      <section aria-labelledby="mapa-heading" style={{ marginBottom: '3.75rem' }}>
-        <div style={{ marginBottom: '1.1rem' }}>
-          <h2
-            id="mapa-heading"
-            style={{
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: 'var(--text-3)',
-              margin: 0,
-            }}
-          >
-            El mapa completo en 3 pasos
-          </h2>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '1rem',
-          }}
-        >
-          <article className="surface-card" style={{ padding: '1.5rem' }}>
-            <div
-              style={{
-                fontSize: '0.76rem',
-                fontWeight: 700,
-                color: 'var(--vocal)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                marginBottom: '0.45rem',
-              }}
-            >
-              1 · Tu Voz
-            </div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 0.45rem' }}>
-              Afinar, limpiar y emparejar
-            </h3>
-            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-2)' }}>
-              Cómo pasar de una grabación cruda de cuarto a una voz clara, firme adelante y con espacio sin sonar a baño.
-            </p>
-          </article>
-
-          <article className="surface-card" style={{ padding: '1.5rem' }}>
-            <div
-              style={{
-                fontSize: '0.76rem',
-                fontWeight: 700,
-                color: 'var(--beat)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                marginBottom: '0.45rem',
-              }}
-            >
-              2 · El Beat
-            </div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 0.45rem' }}>
-              Dar margen y hacerle lugar a la letra
-            </h3>
-            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-2)' }}>
-              Por qué no hay que sobre-procesar una pista descargada y cómo abrir un pequeño bolsillo para que la voz no pelee con la música.
-            </p>
-          </article>
-
-          <article className="surface-card" style={{ padding: '1.5rem' }}>
-            <div
-              style={{
-                fontSize: '0.76rem',
-                fontWeight: 700,
-                color: 'var(--master)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                marginBottom: '0.45rem',
-              }}
-            >
-              3 · El Máster
-            </div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 0.45rem' }}>
-              Unir todo y darle volumen comercial
-            </h3>
-            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-2)' }}>
-              El embudo final: pegar la voz con el beat, asegurar que los bajos suenen en celulares y llegar al nivel de Spotify sin distorsionar.
-            </p>
-          </article>
+      {/* 2. BANDA DE ESTADÍSTICAS CON DIVISORES HAIRLINE 1PX */}
+      <section className="stats-band" aria-label="Cifras del estudio">
+        <div className="wrap" style={{ paddingInline: 0 }}>
+          <div className="stats-grid">
+            {STUDIO_CONFIG.stats.map((st) => (
+              <div key={st.label} className="stat-cell">
+                <div className="stat-num">{st.num}</div>
+                <div className="stat-label">{st.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Bloque Estudio de Pato */}
-      <section
-        className="surface-card"
-        aria-labelledby="estudio-cta-heading"
-        style={{
-          padding: 'clamp(1.6rem, 4vw, 2.35rem)',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.75rem',
-          alignItems: 'center',
-        }}
-      >
-        <div>
-          <span
-            style={{
-              display: 'inline-block',
-              fontSize: '0.74rem',
-              fontWeight: 700,
-              color: '#ddd6fe',
-              background: 'var(--accent-soft)',
-              padding: '0.22rem 0.65rem',
-              borderRadius: '999px',
-              marginBottom: '0.75rem',
-            }}
-          >
-            Aprendizaje + Estudio Real
-          </span>
-          <h2 id="estudio-cta-heading" style={{ fontSize: '1.55rem', fontWeight: 820, margin: '0 0 0.55rem', lineHeight: 1.2 }}>
-            ¿Querés destrabar tu mezcla junto a {STUDIO_CONFIG.producerName} o grabar y masterizar en su estudio?
-          </h2>
-          <p style={{ margin: 0, fontSize: '0.94rem', color: 'var(--text-2)' }}>
-            Usá la herramienta gratuita todas las veces que quieras mientras producís. Y cuando quieras dar el salto, mirá sus cápsulas prácticas o reservá una sesión 1 a 1 sobre tu propia canción.
+      {/* 3. PORTFOLIO: PROYECTOS QUE PASARON POR EL ESTUDIO */}
+      <section id="proyectos" className="pad" aria-labelledby="proyectos-heading">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="kicker">02 · PORTFOLIO &amp; PRODUCCIONES</p>
+              <h2 id="proyectos-heading" className="head-lg">
+                Proyectos que pasaron por el <em className="ttl-em">estudio.</em>
+              </h2>
+            </div>
+            <p className="lead" style={{ maxWidth: '42ch', fontSize: '1rem' }}>
+              Desde sesiones en vivo con músicos en sala hasta producciones vocales y masterings listos para plataformas digitales.
+            </p>
+          </div>
+
+          <div className="projects-showcase">
+            {STUDIO_CONFIG.featuredProjects.map((proj) => (
+              <article key={proj.id} className={`project-card ${proj.spanClass}`}>
+                <img
+                  src={proj.image}
+                  alt={`${proj.artist} — ${proj.title}`}
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                />
+                <div className="project-overlay">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                    <span className="sample-tag">
+                      {proj.isSample ? 'Imagen de muestra · Editable' : proj.genreYear}
+                    </span>
+                    {proj.listenUrl && (
+                      <a
+                        href={proj.listenUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="play-cue"
+                        aria-label={`Escuchar ${proj.title}`}
+                      >
+                        ▶
+                      </a>
+                    )}
+                  </div>
+
+                  <div>
+                    <p
+                      style={{
+                        margin: '0 0 6px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.2em',
+                        textTransform: 'uppercase',
+                        color: 'var(--acc)',
+                      }}
+                    >
+                      {proj.role}
+                    </p>
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 'clamp(1.25rem, 2.2vw, 1.65rem)',
+                        fontWeight: 700,
+                        lineHeight: 1.15,
+                        margin: '0 0 4px',
+                      }}
+                    >
+                      {proj.title}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--lead)' }}>
+                      {proj.artist} · <span style={{ color: 'var(--gray)' }}>{proj.genreYear}</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. BANDA DE ARTISTAS Y MÚSICOS DE SESIÓN (Hairline Grid estilo .brands) */}
+      <section className="roster-band" aria-labelledby="roster-heading">
+        <div className="wrap" style={{ paddingBlock: '36px 0' }}>
+          <p id="roster-heading" className="kicker" style={{ marginBottom: '20px' }}>
+            ARTISTAS, BANDAS &amp; MÚSICOS DE SESIÓN (ESPACIO DE CRÉDITOS)
           </p>
         </div>
+        <div className="wrap" style={{ paddingInline: 0 }}>
+          <div className="roster-grid">
+            {STUDIO_CONFIG.rosterCredits.map((rc) => (
+              <div key={rc.name} className="roster-cell">
+                <strong
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1rem',
+                    fontWeight: 600,
+                    color: 'var(--white)',
+                  }}
+                >
+                  {rc.name}
+                </strong>
+                <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{rc.role}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="wrap" style={{ paddingBlock: '18px 28px' }}>
+          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--gray-2)' }}>
+            {STUDIO_CONFIG.alsoPassedByNote}
+          </p>
+        </div>
+      </section>
 
-        <div style={{ display: 'grid', gap: '0.7rem' }}>
-          <AppLink
-            href="/estudio#capsulas"
-            className="surface-subtle"
-            style={{
-              padding: '1rem 1.15rem',
-              textDecoration: 'none',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
+      {/* 5. TIRA DE 4 RETRATOS 3:4: EL ESTUDIO POR DENTRO (Estilo .sess-grid de Wannaclap) */}
+      <section className="pad" aria-labelledby="espacios-heading">
+        <div className="wrap">
+          <div className="sec-head">
             <div>
-              <strong style={{ display: 'block', fontSize: '0.95rem' }}>Cápsulas en Video</strong>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>
-                Ejemplos cortos de mezcla y mastering real
-              </span>
+              <p className="kicker">03 · EL ESTUDIO POR DENTRO</p>
+              <h2 id="espacios-heading" className="head-lg">
+                Un espacio pensado para <em className="ttl-em">crear.</em>
+              </h2>
             </div>
-            <span aria-hidden="true" style={{ color: 'var(--text-2)' }}>
-              →
-            </span>
-          </AppLink>
+            <p className="lead" style={{ maxWidth: '40ch', fontSize: '0.98rem' }}>
+              Acústica profesional, equipamiento dedicado y comodidad para que los músicos solo se concentren en la interpretación.
+            </p>
+          </div>
+        </div>
 
-          <AppLink
-            href="/estudio#reservar"
-            className="surface-subtle"
-            style={{
-              padding: '1rem 1.15rem',
-              textDecoration: 'none',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              borderColor: 'var(--accent-border)',
-            }}
-          >
+        <div className="wrap-wide">
+          <div className="studio-strip">
+            {STUDIO_CONFIG.studioStrip.map((item) => (
+              <article key={item.id} className="strip-card">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  width={480}
+                  height={640}
+                  loading="lazy"
+                />
+                <div className="strip-caption">
+                  <span className="strip-kicker">{item.kicker}</span>
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.2rem',
+                      fontWeight: 700,
+                      margin: '0 0 4px',
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--lead)', lineHeight: 1.45 }}>
+                    {item.subtitle}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. EL ECOSISTEMA EN 3 PILARES (Hairline 1px Grid .feat) */}
+      <section className="pad-sm" aria-labelledby="ecosistema-heading">
+        <div className="wrap">
+          <div className="sec-head">
             <div>
-              <strong style={{ display: 'block', fontSize: '0.95rem' }}>
-                Sesiones 1 a 1 &amp; Servicios de Estudio
-              </strong>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-2)' }}>
-                Mentoría sobre tu tema, mezcla por pistas o máster
-              </span>
+              <p className="kicker">04 · CÓMO TRABAJAMOS</p>
+              <h2 id="ecosistema-heading" className="head-lg">
+                Estudio formal + <em className="ttl-em">criterio abierto.</em>
+              </h2>
             </div>
-            <span aria-hidden="true" style={{ color: '#ddd6fe' }}>
-              →
-            </span>
-          </AppLink>
+          </div>
+
+          <div className="hairline-grid">
+            <article className="hairline-cell">
+              <div>
+                <div className="cell-index" style={{ marginBottom: '14px' }}>
+                  01 · GRABACIÓN &amp; PRODUCCIÓN
+                </div>
+                <h3>Sesiones con músicos reales</h3>
+                <p>
+                  Grabación multicanal en sala, dirección vocal y producción integral para solistas y bandas que buscan un salto real de calidad sonora.
+                </p>
+              </div>
+              <div>
+                <AppLink href="/estudio#servicios" className="nav-link" style={{ paddingLeft: 0, color: 'var(--white)' }}>
+                  Ver formatos de sesión →
+                </AppLink>
+              </div>
+            </article>
+
+            <article className="hairline-cell">
+              <div>
+                <div className="cell-index" style={{ marginBottom: '14px' }}>
+                  02 · MEZCLA &amp; MASTERING
+                </div>
+                <h3>Estándar comercial de cierre</h3>
+                <p>
+                  Podés traer lo grabado en el estudio o enviar tus pistas a distancia para que {STUDIO_CONFIG.producerShortName} realice la mezcla completa y el mastering para streaming.
+                </p>
+              </div>
+              <div>
+                <AppLink href="/estudio#reservar" className="nav-link" style={{ paddingLeft: 0, color: 'var(--white)' }}>
+                  Cotizar tu lanzamiento →
+                </AppLink>
+              </div>
+            </article>
+
+            <article className="hairline-cell">
+              <div>
+                <div className="cell-index" style={{ marginBottom: '14px' }}>
+                  03 · HERRAMIENTA EDUCATIVA
+                </div>
+                <h3>Cadena de Audio Interactiva</h3>
+                <p>
+                  ¿Recién empezás y querés entender para qué sirve un EQ, un compresor o qué pasa en el máster? Explorá nuestra guía visual gratuita antes o después de tu sesión.
+                </p>
+              </div>
+              <div>
+                <AppLink href="/cadena" className="nav-link" style={{ paddingLeft: 0, color: 'var(--acc)' }}>
+                  Abrir la Cadena Interactiva →
+                </AppLink>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BANDA DE CIERRE EDITORIAL (.cta-band) */}
+      <section className="cta-band" aria-labelledby="closing-heading">
+        <div className="wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <p className="kicker">05 · PRÓXIMO LANZAMIENTO</p>
+          <h2 id="closing-heading" className="head-lg" style={{ maxWidth: '18ch', marginBottom: '18px' }}>
+            Hablemos de tu próximo <em className="ttl-em">proyecto.</em>
+          </h2>
+          <p className="lead" style={{ textAlign: 'center', marginBottom: '32px' }}>
+            Ya sea para reservar horas de grabación, mezclar un single terminado o tener una mentoría 1 a 1 en el control room con {STUDIO_CONFIG.producerShortName}.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px' }}>
+            <AppLink href="/estudio#reservar" className="btn-primary">
+              <span>Pedir presupuesto</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
+            </AppLink>
+            <AppLink href="/estudio#capsulas" className="btn-ghost">
+              <span>Ver cápsulas &amp; servicios</span>
+              <span className="btn-arrow" aria-hidden="true">
+                →
+              </span>
+            </AppLink>
+          </div>
         </div>
       </section>
     </main>

@@ -6,17 +6,127 @@ export type CapsuleConfig = {
   roadmap_stage: 'Fundamentos' | 'Mezcla' | 'Mastering'
 }
 
+export type ProjectShowcaseItem = {
+  id: string
+  artist: string
+  title: string
+  role: string
+  genreYear: string
+  image: string
+  spanClass: 'span-7' | 'span-5' | 'span-6'
+  isSample?: boolean
+  listenUrl?: string
+}
+
 export const STUDIO_CONFIG = {
   brandName: 'ProductionsDuks',
+  studioSubLabel: 'ESTUDIO PATO',
   producerName: 'Patricio "Pato"',
   producerShortName: 'Pato',
-  studioTitle: 'Estudio & Producción con Pato',
-  producerRole: 'Productor Musical · Ingeniero de Mezcla y Mastering',
+  studioTitle: 'Estudio de Grabación, Mezcla & Mastering',
+  producerRole: 'Productor Musical · Ingeniero de Grabación, Mezcla y Mastering',
   producerBio:
-    'Trabajo junto a artistas y proyectos independientes para lograr un sonido claro, moderno y competitivo, tanto produciendo y mezclando desde mi estudio como guiándote paso a paso sobre tus propias canciones.',
-  // Completar aquí el número de WhatsApp (ej. '5491122334455' o '59899123456') o URL de Calendly de Pato
+    'Un estudio formal pensado para grabar músicos en vivo, desarrollar artistas y cerrar mezclas y masterings con estándar internacional, acompañado de herramientas abiertas para que entiendas cada decisión detrás de tu sonido.',
   whatsappNumber: (import.meta.env.VITE_STUDIO_WHATSAPP as string | undefined) || '',
   calendlyUrl: (import.meta.env.VITE_STUDIO_CALENDLY_URL as string | undefined) || '',
+  instagramUrl: (import.meta.env.VITE_STUDIO_INSTAGRAM_URL as string | undefined) || '',
+  heroImage: '/media/hero-studio.jpg',
+
+  // Banda de números estilo Wannaclap (editable con las cifras reales del estudio de Pato)
+  stats: [
+    { num: '+120', label: 'Proyectos & Lanzamientos' },
+    { num: '+45', label: 'Músicos & Sesionistas' },
+    { num: 'Sala + Control', label: 'Grabación, Mezcla & Máster' },
+    { num: '1 a 1', label: 'Dirección directa con Pato' },
+  ],
+
+  // Proyectos que pasaron por el estudio (reemplazar imágenes en public/media/ y textos aquí)
+  featuredProjects: [
+    {
+      id: 'proj-1',
+      artist: 'Proyecto Muestra · Banda en Vivo',
+      title: 'Sesión de Estudio (Full Band)',
+      role: 'Grabación Multicanal · Mezcla · Mastering',
+      genreYear: 'Live Session · Muestra editable',
+      image: '/media/hero-studio.jpg',
+      spanClass: 'span-7',
+      isSample: true,
+    },
+    {
+      id: 'proj-2',
+      artist: 'Artista Invitada · Muestra',
+      title: 'Captura Vocal & Producción Acústica',
+      role: 'Dirección Vocal · Cadena Analógica · Mezcla',
+      genreYear: 'Pop / Canción · Muestra editable',
+      image: '/media/session-vocal.jpg',
+      spanClass: 'span-5',
+      isSample: true,
+    },
+    {
+      id: 'proj-3',
+      artist: 'Ciclo de Sesiones · Muestra',
+      title: 'Live Session Sala Principal',
+      role: 'Grabación en Sala · Video & Audio Mix',
+      genreYear: 'Indie / Rock · Muestra editable',
+      image: '/media/poster-live-session.svg',
+      spanClass: 'span-6',
+      isSample: true,
+    },
+    {
+      id: 'proj-4',
+      artist: 'Lanzamiento Urbano · Muestra',
+      title: 'EP Mezcla Vocal & Mastering Streaming',
+      role: 'Producción · Mezcla por Stems · Máster -10 LUFS',
+      genreYear: 'Urbano / Trap · Muestra editable',
+      image: '/media/poster-mastering-ep.svg',
+      spanClass: 'span-6',
+      isSample: true,
+    },
+  ] as ProjectShowcaseItem[],
+
+  // Tira de 4 fotografías retrato 3:4 del estudio y músicos trabajando
+  studioStrip: [
+    {
+      id: 'strip-1',
+      kicker: '01 · CAPTURA VOCAL',
+      title: 'Cabina & Micrófonos',
+      subtitle: 'Acústica controlada y calidez desde la primera toma',
+      image: '/media/session-vocal.jpg',
+    },
+    {
+      id: 'strip-2',
+      kicker: '02 · LIVE ROOM',
+      title: 'Músicos de Sesión',
+      subtitle: 'Conexión visual directa entre sala viva y control room',
+      image: '/media/studio-live-window.jpg',
+    },
+    {
+      id: 'strip-3',
+      kicker: '03 · PROCESO HÍBRIDO',
+      title: 'Outboard & Consola',
+      subtitle: 'Color analógico sumado a precisión quirúrgica digital',
+      image: '/media/studio-analog-rack.jpg',
+    },
+    {
+      id: 'strip-4',
+      kicker: '04 · ESCUCHA CRÍTICA',
+      title: 'Mezcla & Mastering',
+      subtitle: 'Monitoreo calibrado para que traduzca en cualquier sistema',
+      image: '/media/studio-right-wing.jpg',
+    },
+  ],
+
+  // Roster / créditos de proyectos y músicos que pasaron por el estudio (muestra editable)
+  rosterCredits: [
+    { name: 'Artista / Banda 01', role: 'Álbum Completo · Grabación & Mezcla' },
+    { name: 'Proyecto Urbano 02', role: 'Single · Producción Vocal & Máster' },
+    { name: 'Ensamble En Vivo 03', role: 'Live Session · Audio Multicanal' },
+    { name: 'Cantautor 04', role: 'EP Acústico · Producción Integral' },
+    { name: 'Sesionistas del Estudio', role: 'Guitarras, Bajo, Batería & Teclados' },
+  ],
+  alsoPassedByNote:
+    'Espacio reservado para listar más artistas, bandas, productores y músicos sesionistas que grabaron o masterizaron en el estudio de Pato.',
+
   capsules: [
     {
       id: 'cap-1',
@@ -43,47 +153,52 @@ export const STUDIO_CONFIG = {
       roadmap_stage: 'Mastering',
     },
   ] as CapsuleConfig[],
+
   services: [
     {
-      id: 'sesion-1a1',
-      badge: 'Aprendizaje aplicado',
-      title: 'Sesión 1 a 1 con Pato (Online o en Estudio)',
+      id: 'grabacion-produccion',
+      badge: '01 · EN EL ESTUDIO',
+      title: 'Grabación & Producción Musical',
       summary:
-        'Abrimos tu proyecto o maqueta juntos. Entendés qué necesita tu voz, tu beat y tu máster trabajando sobre tu propia música, sin tecnicismos innecesarios.',
+        'Sesiones presenciales en un estudio formal equipado para grabar voces, instrumentos reales y bandas o convocar músicos sesionistas bajo la dirección de Pato.',
       deliverables: [
-        '1 hora en vivo revisando tu mezcla o cadena vocal',
-        'Ajustes en tiempo real explicados en simple',
-        'Hoja de ruta clara para tus próximos temas',
+        'Sala acústica tratada, monitoreo profesional y línea de micrófonos de estudio',
+        'Dirección artística, arreglos y convocatoria de músicos de sesión',
+        'Edición fina y entrega lista para mezcla',
       ],
-      ctaLabel: 'Reservar sesión 1 a 1',
+      ctaLabel: 'Consultar fechas de estudio',
+      featured: false,
     },
     {
       id: 'mezcla-master',
-      badge: 'Sonido de estudio',
+      badge: '02 · SONIDO COMERCIAL',
       title: 'Mezcla & Mastering Profesional',
       summary:
-        'Mandás tus pistas grabadas en casa o en otro estudio y Pato se encarga de toda la cadena de mezcla vocal, balance con el beat y mastering listo para Spotify y YouTube.',
+        'Enviás tus pistas grabadas en cualquier lugar o trabajamos lo grabado en el estudio para llevarlo al estándar sonoro competitivo de Spotify, Apple Music y YouTube.',
       deliverables: [
-        'Afinación vocal detallada, limpieza, balance y efectos',
-        'Mastering a nivel comercial (-14 a -9 LUFS según género, -1.0 dBTP)',
-        'Revisiones incluidas hasta cerrar el sonido final',
+        'Afinación quirúrgica, balance tonal, espacialidad y carácter analógico/digital',
+        'Mastering final optimizado en LUFS y True Peak (-1.0 dBTP)',
+        'Instancias de revisión incluidas junto a Pato',
       ],
-      ctaLabel: 'Cotizar mezcla / máster',
+      ctaLabel: 'Pedir presupuesto',
+      featured: true,
     },
     {
-      id: 'grabacion-produccion',
-      badge: 'Presencial / Proyecto completo',
-      title: 'Sesión de Estudio & Producción',
+      id: 'sesion-1a1',
+      badge: '03 · MENTORÍA APLICADA',
+      title: 'Sesiones 1 a 1 sobre tu Proyecto',
       summary:
-        'Reservá horas en el estudio personal de Pato para grabar voces con cadena profesional, producir un instrumental a medida o desarrollar un single completo.',
+        'Abrimos tu sesión juntos (online o en el control room del estudio). Aprendés qué necesita tu cadena vocal y tu máster trabajando directo sobre tu propia canción.',
       deliverables: [
-        'Grabación guiada con dirección vocal en estudio',
-        'Producción artística y selección de sonido',
-        'Entrega de sesión ordenada lista para mezcla final',
+        'Diagnóstico en vivo de tu mezcla, plugins y ganancia',
+        'Explicación clara sin tecnicismos innecesarios',
+        'Plantilla y criterios listos para tus próximos lanzamientos',
       ],
-      ctaLabel: 'Consultar disponibilidad de estudio',
+      ctaLabel: 'Agendar sesión 1 a 1',
+      featured: false,
     },
   ],
+
   stemChecklist: [
     {
       id: 'wav',

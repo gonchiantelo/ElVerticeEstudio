@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="m1" cx="28%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#7a2bf5" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0b0b0f" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#0b0b0f" />
+  <rect width="800" height="500" fill="url(#m1)" />
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+    <rect x="64" y="56" width="672" height="388" fill="none" />
+  </g>
+  <g fill="none" stroke="rgba(168,130,248,0.45)" stroke-width="1.5">
+    <path d="M 110 340 C 210 340, 250 180, 380 180 C 510 180, 560 280, 690 165" />
+    <path d="M 110 360 C 230 360, 275 215, 400 215 C 520 215, 575 305, 690 195" stroke="rgba(255,255,255,0.16)" />
+  </g>
+  <text x="104" y="112" fill="#9a9aa6" font-family="Inter, sans-serif" font-size="11" letter-spacing="4.5">MASTERING &amp; PRODUCCIÓN · MUESTRA</text>
+  <text x="104" y="176" fill="#ffffff" font-family="Poppins, sans-serif" font-weight="700" font-size="38" letter-spacing="-1">LANZAMIENTO</text>
+  <text x="104" y="216" fill="#e6e3f5" font-family="Inter, sans-serif" font-style="italic" font-weight="300" font-size="28">Estándar comercial streaming</text>
+</svg>
